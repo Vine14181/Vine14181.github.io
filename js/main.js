@@ -113,12 +113,15 @@
         o.disconnect();
         iniciar();
       });
-    }, { rootMargin: "300px" });
+    }, { rootMargin: "600px" });
     obs.observe(alvo);
   }
 
-  aoAparecer("demo-vlz", window.DemoEscola);
-  aoAparecer("fone-atento", window.DemoAtento);
+  // Observa a SECAO, nao o elemento da demo: no desktop o celular do Atento
+  // fica bem abaixo do topo da secao, e observar so ele fazia a demo nao
+  // montar para quem parava de rolar no comeco da secao.
+  aoAparecer("escola-vlz", window.DemoEscola);
+  aoAparecer("atento", window.DemoAtento);
 
   /* ── ano do rodapé ────────────────────────────────────────────────── */
   const ano = document.getElementById("ano");
