@@ -318,10 +318,11 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .vlz-volta { font-size: .82rem; color: var(--v-muted-fg); text-decoration: none; }
 .vlz-h1 { font-size: 1.4rem; margin-top: .4rem; }
 .vlz-trilha { font-size: .8rem; color: var(--v-muted-fg); margin-top: .2rem; }
-.vlz-video { aspect-ratio: 16/9; border: 1px dashed var(--v-border); border-radius: 9px;
-             background: color-mix(in srgb, var(--v-muted) 55%, transparent);
-             display: grid; place-content: center; gap: .4rem; justify-items: center;
-             color: var(--v-muted-fg); font-size: .82rem; margin-top: 1.1rem; }
+.vlz-video { aspect-ratio: 16/9; border-radius: 9px; overflow: hidden;
+             margin-top: 1.1rem; position: relative; }
+/* o grid+place-content antigo centralizava o CONTEUDO (bom para o cadeado/titulo
+   da facade) mas encolhia o iframe ao tamanho intrinseco (~300x150) em vez de
+   esticar — por isso o video tocava pequeno e centralizado dentro da caixa. */
 .vlz-barra { display: flex; align-items: center; justify-content: space-between; gap: .8rem;
              margin-top: .9rem; flex-wrap: wrap; }
 .vlz-min { font-size: .78rem; color: var(--v-muted-fg); }
