@@ -34,7 +34,7 @@
         <h1 class="vlz-h1" style="margin-top:0">Olá! 👋</h1>
         <p class="vlz-trilha">Bem-vindo(a) de volta à sua plataforma de estudos.</p>
 
-        <div class="vlz-card-curso" data-ir-curso tabindex="0" role="button">
+        <button type="button" class="vlz-card-curso" data-ir-curso>
           <div>
             <h3>IA Aplicada na Operação</h3>
             <p class="vlz-trilha">Turma 01</p>
@@ -44,7 +44,7 @@
             </div>
           </div>
           <span class="vlz-seta">›</span>
-        </div>
+        </button>
 
         <a class="vlz-banner" href="#" data-ir-provas>
           <span class="vlz-banner-ico">📄</span>
@@ -54,6 +54,16 @@
           </span>
           <span class="vlz-badge">1</span>
         </a>
+
+        <h3 class="vlz-sub-titulo">Próximos da sua turma</h3>
+        <ul class="vlz-agenda">
+          <li><span class="vlz-agenda-tipo vlz-agenda-live">ao vivo</span>
+              <span>Aula ao vivo — Módulo 3</span><span class="vlz-agenda-data">dia 10</span></li>
+          <li><span class="vlz-agenda-tipo vlz-agenda-prazo">prazo</span>
+              <span>Prova do Módulo 2 fecha</span><span class="vlz-agenda-data">dia 18</span></li>
+          <li><span class="vlz-agenda-tipo vlz-agenda-live">ao vivo</span>
+              <span>Live de dúvidas com o professor</span><span class="vlz-agenda-data">dia 24</span></li>
+        </ul>
       </div>`;
 
     painel.querySelector("[data-ir-curso]").addEventListener("click", () => ir("cursos"));
@@ -99,11 +109,16 @@
               <h3>${esc(m.titulo)}</h3>
               <ul class="vlz-mod-lista">
                 ${m.aulas.map((a) => `
-                  <li class="vlz-mod-aula ${a.atual ? "atual" : ""}" ${a.atual ? "data-ir-aula" : ""}
-                      role="${a.atual ? "button" : ""}" tabindex="${a.atual ? "0" : "-1"}">
-                    <span class="vlz-mod-ico">${a.feita ? "✓" : a.atual ? "▶" : "○"}</span>
-                    <span>${esc(a.titulo)}</span>
-                    ${a.atual ? '<span class="vlz-mod-tag">assistindo</span>' : ""}
+                  <li>${a.atual
+                    ? `<button type="button" class="vlz-mod-aula atual" data-ir-aula>
+                         <span class="vlz-mod-ico">▶</span>
+                         <span>${esc(a.titulo)}</span>
+                         <span class="vlz-mod-tag">assistindo</span>
+                       </button>`
+                    : `<span class="vlz-mod-aula">
+                         <span class="vlz-mod-ico">${a.feita ? "✓" : "○"}</span>
+                         <span>${esc(a.titulo)}</span>
+                       </span>`}
                   </li>`).join("")}
               </ul>
             </div>`).join("")}
@@ -244,13 +259,13 @@
     painel.innerHTML = `
       <div class="vlz-env">
         <h1 class="vlz-h1" style="margin-top:0">Minhas turmas</h1>
-        <div class="vlz-card-curso" data-ir-chat tabindex="0" role="button">
+        <button type="button" class="vlz-card-curso" data-ir-chat>
           <div>
             <h3>IA Aplicada na Operação — Turma 01</h3>
             <p class="vlz-trilha">3 mensagens novas desde ontem</p>
           </div>
           <span class="vlz-seta">›</span>
-        </div>
+        </button>
       </div>`;
     painel.querySelector("[data-ir-chat]").addEventListener("click", () => ir("turma", "chat"));
   }
@@ -493,10 +508,12 @@
       const ev = eventos[d];
       const hojeMarcado = d === hoje.getDate();
       celulas += `
-        <div class="vlz-cal-dia ${hojeMarcado ? "vlz-cal-hoje" : ""} ${ev ? "vlz-cal-tem-evento" : ""}"
-             ${ev ? `data-dia="${d}" role="button" tabindex="0"` : ""}>
-          <span>${d}</span>${ev ? '<i class="vlz-cal-ponto"></i>' : ""}
-        </div>`;
+        ${ev
+          ? `<button type="button" class="vlz-cal-dia vlz-cal-tem-evento ${hojeMarcado ? "vlz-cal-hoje" : ""}"
+                     data-dia="${d}" aria-label="${d} — ${esc(ev.titulo)}">
+               <span>${d}</span><i class="vlz-cal-ponto"></i>
+             </button>`
+          : `<div class="vlz-cal-dia ${hojeMarcado ? "vlz-cal-hoje" : ""}"><span>${d}</span></div>`}`;
     }
 
     painel.innerHTML = `

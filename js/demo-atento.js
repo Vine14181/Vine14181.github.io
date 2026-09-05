@@ -182,17 +182,23 @@
       </div>
       ${tarefas.length === 0 ? `<p class="at-vazio">Nada por aqui. Respire.</p>` : ""}
       ${tarefas.map((t) => `
-        <div class="at-tarefa ${t.feita ? "feita" : ""}" data-abrir="${t.id}">
+        <div class="at-tarefa ${t.feita ? "feita" : ""}">
           <button class="at-caixa" type="button" data-check="${t.id}"
                   aria-label="${t.feita ? "Desmarcar" : "Concluir"} ${esc(t.txt)}">${t.feita ? "✓" : ""}</button>
-          <div>
-            <div class="at-t-txt">${esc(t.txt)}</div>
-            <div class="at-t-meta">
-              ${t.prio === "alta" ? `<span class="at-chip at-chip-alta">prioridade alta</span>` : ""}
-              <span class="at-chip at-chip-tempo">${t.min} min</span>
-              ${!t.feita ? `<span class="at-chip">tocar para quebrar</span>` : ""}
-            </div>
-          </div>
+          ${t.feita
+            ? `<div class="at-t-corpo">
+                 <div class="at-t-txt">${esc(t.txt)}</div>
+                 <div class="at-t-meta"><span class="at-chip at-chip-tempo">${t.min} min</span></div>
+               </div>`
+            : `<button type="button" class="at-t-corpo" data-abrir="${t.id}"
+                       aria-label="Quebrar em micro-passos: ${esc(t.txt)}">
+                 <div class="at-t-txt">${esc(t.txt)}</div>
+                 <div class="at-t-meta">
+                   ${t.prio === "alta" ? `<span class="at-chip at-chip-alta">prioridade alta</span>` : ""}
+                   <span class="at-chip at-chip-tempo">${t.min} min</span>
+                   <span class="at-chip">tocar para quebrar</span>
+                 </div>
+               </button>`}
         </div>`).join("")}`;
   }
 
@@ -207,10 +213,11 @@
       ${!carregando && passos.length ? `
         <div class="at-passos">
           ${passos.map((p, i) => `
-            <div class="at-passo ${p.ok ? "ok" : ""}" data-passo="${i}">
+            <button type="button" class="at-passo ${p.ok ? "ok" : ""}" data-passo="${i}"
+                    aria-pressed="${p.ok}">
               <span class="at-passo-n">${p.ok ? "✓" : i + 1}</span>
               <span class="at-p-txt">${esc(p.txt)}</span>
-            </div>`).join("")}
+            </button>`).join("")}
         </div>
         ${feitos === passos.length ? `
           <div class="at-acoes" style="margin-top:1rem">

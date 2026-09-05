@@ -357,7 +357,8 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .vlz-card-curso { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
                   margin-top: 1.3rem; padding: 1rem 1.1rem; background: var(--v-card);
                   border: 1px solid var(--v-border); border-radius: 10px; cursor: pointer;
-                  transition: border-color .15s; }
+                  transition: border-color .15s;
+                  width: 100%; text-align: left; font: inherit; color: inherit; }
 .vlz-card-curso:hover { border-color: var(--v-accent); }
 .vlz-card-curso h3 { font-size: 1.02rem; }
 .vlz-seta { font-size: 1.3rem; color: var(--v-muted-fg); flex: none; }
@@ -373,12 +374,25 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .vlz-progresso-barra span { display: block; height: 100%; background: var(--v-primary); border-radius: 999px; }
 .vlz-progresso-txt { font-size: .74rem; color: var(--v-muted-fg); white-space: nowrap; }
 
+/* agenda do painel inicial */
+.vlz-sub-titulo { font-size: .95rem; margin-top: 1.5rem; }
+.vlz-agenda { list-style: none; padding: 0; margin-top: .6rem; display: grid; gap: .35rem; }
+.vlz-agenda li { display: flex; align-items: center; gap: .6rem; font-size: .84rem;
+                 padding: .5rem .7rem; background: var(--v-card); border: 1px solid var(--v-border);
+                 border-radius: 8px; }
+.vlz-agenda-tipo { flex: none; font-size: .66rem; font-weight: 700; text-transform: uppercase;
+                   letter-spacing: .04em; padding: .1rem .4rem; border-radius: 999px; }
+.vlz-agenda-live { background: color-mix(in srgb, var(--v-primary) 14%, transparent); color: var(--v-primary); }
+.vlz-agenda-prazo { background: color-mix(in srgb, var(--v-danger) 14%, transparent); color: var(--v-danger); }
+.vlz-agenda-data { margin-left: auto; color: var(--v-muted-fg); font-size: .78rem; white-space: nowrap; }
+
 /* currículo: módulos e aulas */
 .vlz-mods { margin-top: 1.6rem; display: grid; gap: 1.1rem; }
 .vlz-mod h3 { font-size: .98rem; color: var(--v-primary); margin-bottom: .5rem; }
 .vlz-mod-lista { list-style: none; padding: 0; display: grid; gap: .3rem; }
 .vlz-mod-aula { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border-radius: 8px;
-                font-size: .88rem; color: var(--v-muted-fg); }
+                font-size: .88rem; color: var(--v-muted-fg);
+                width: 100%; text-align: left; font-family: inherit; border: 0; background: none; }
 .vlz-mod-aula.atual { background: var(--v-sec); color: var(--v-fg); cursor: pointer; }
 .vlz-mod-aula.atual:hover { outline: 1px solid var(--v-accent); }
 .vlz-mod-ico { flex: none; width: 18px; text-align: center; color: var(--v-accent); }
@@ -403,7 +417,8 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
                   font-size: .7rem; color: var(--v-muted-fg); margin-top: .6rem; }
 .vlz-cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: .3rem; }
 .vlz-cal-dia { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center;
-               justify-content: center; font-size: .78rem; border-radius: 7px; position: relative; }
+               justify-content: center; font-size: .78rem; border-radius: 7px; position: relative;
+               font-family: inherit; color: inherit; border: 0; background: none; padding: 0; }
 .vlz-cal-vazio { visibility: hidden; }
 .vlz-cal-hoje { outline: 1.5px solid var(--v-primary); font-weight: 700; }
 .vlz-cal-tem-evento { cursor: pointer; background: var(--v-sec); }
@@ -431,7 +446,7 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .vlz-msg-eu { align-self: flex-end; align-items: flex-end; }
 .vlz-autor { font-size: .72rem; color: var(--v-muted-fg); padding-inline: .3rem; margin-bottom: .15rem; }
 .vlz-bolha { padding: .5rem .8rem; border-radius: 12px; font-size: .87rem; background: var(--v-sec);
-             border: 1px solid var(--v-border); }
+             border: 1px solid var(--v-border); overflow-wrap: anywhere; }
 .vlz-msg-eu .vlz-bolha { background: var(--v-primary); color: var(--v-primary-fg); border-color: var(--v-primary); }
 .vlz-hora { font-size: .68rem; color: var(--v-muted-fg); margin-top: .2rem; padding-inline: .3rem; }
 .vlz-digitando { font-size: .78rem; color: var(--v-muted-fg); font-style: italic; padding-inline: .3rem; }
@@ -570,7 +585,7 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
                   background: rgb(120 190 220 / .05); border: 1px solid var(--a-border); border-radius: 12px; }
 .at-diario-humor { font-size: 1.2rem; flex: none; }
 .at-diario-data { font-size: .68rem; color: var(--a-dim); text-transform: uppercase; letter-spacing: .03em; }
-.at-diario-texto { font-size: .85rem; margin-top: .15rem; }
+.at-diario-texto { font-size: .85rem; margin-top: .15rem; overflow-wrap: anywhere; }
 
 /* perfil */
 .at-perfil-card { padding: 1.1rem; background: rgb(120 190 220 / .05); border: 1px solid var(--a-border);
@@ -583,15 +598,18 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 
 .at-tarefa { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem .8rem; margin-bottom: .5rem;
              background: rgb(120 190 220 / .05); border: 1px solid var(--a-border); border-radius: 14px;
-             cursor: pointer; transition: border-color .18s, transform .18s, background .18s; }
+             transition: border-color .18s, transform .18s, background .18s; }
 .at-tarefa:hover { border-color: var(--a-border-2); transform: translateY(-1px); }
+.at-t-corpo { flex: 1; min-width: 0; text-align: left; font: inherit; color: inherit;
+              background: none; border: 0; padding: 0; }
+button.at-t-corpo { cursor: pointer; }
 .at-tarefa.feita { opacity: .45; }
 .at-tarefa.feita .at-t-txt { text-decoration: line-through; }
 .at-caixa { flex: none; width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--a-dim);
             margin-top: .1rem; display: grid; place-items: center; font-size: .7rem; color: var(--a-bg);
             background: transparent; cursor: pointer; }
 .at-tarefa.feita .at-caixa { background: var(--a-primary); border-color: var(--a-primary); }
-.at-t-txt { font-size: .87rem; }
+.at-t-txt { font-size: .87rem; overflow-wrap: anywhere; }
 .at-t-meta { display: flex; gap: .45rem; margin-top: .3rem; flex-wrap: wrap; }
 .at-chip { font-size: .66rem; padding: .12rem .45rem; border-radius: 999px; background: rgb(34 211 238 / .12);
            color: var(--a-primary); }
@@ -618,7 +636,9 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .at-passos { display: grid; gap: .45rem; margin-top: .8rem; }
 .at-passo { display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .75rem;
             background: rgb(120 190 220 / .05); border: 1px solid var(--a-border); border-radius: 12px;
-            font-size: .83rem; cursor: pointer; }
+            font-size: .83rem; cursor: pointer;
+            width: 100%; text-align: left; font-family: inherit; color: inherit;
+            overflow-wrap: anywhere; }
 .at-passo.ok { border-color: rgb(34 211 238 / .3); }
 .at-passo.ok .at-p-txt { text-decoration: line-through; opacity: .5; }
 .at-passo-n { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
@@ -673,12 +693,23 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
   .cartoes, .cartoes-3, .stack-grade { grid-template-columns: 1fr 1fr; }
   .fatos { grid-template-columns: 1fr 1fr; }
   .demo-fone { position: static; }
-  .nav-links { display: none; }
+
+  /* Antes o menu simplesmente sumia no celular e a barra do topo ficava vazia.
+     Agora ele vira uma fila rolavel — a pagina tem 6 secoes e pular entre elas
+     no telefone e justamente onde mais importa. */
+  .nav { gap: .8rem; }
+  .nav-links { gap: 1rem; overflow-x: auto; scrollbar-width: none;
+               -webkit-overflow-scrolling: touch; margin-right: -.5rem; padding-right: 1rem;
+               /* esmaece a ultima palavra em vez de corta-la em seco na borda */
+               mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent); }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; font-size: .85rem; }
 }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
   .cartoes, .cartoes-3, .stack-grade, .fatos { grid-template-columns: 1fr; }
   .nav-nome { display: none; }
+  .nav-marca { margin-right: .4rem; }
   .janela-tela { height: 480px; }
   .hero-titulo { max-width: none; }
   .contato-lista span { width: auto; }
