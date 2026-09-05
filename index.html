@@ -67,26 +67,36 @@
 
   <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
   <section class="hero">
-    <div class="env">
-      <p class="hero-sobrelinha">Curitiba&#8209;PR · disponível para remoto, híbrido ou mudança</p>
-      <h1 class="hero-titulo">
-        Eu operei o processo <em>antes</em> de escrever o software que o resolve.
-      </h1>
-      <p class="hero-texto">
-        Sou <strong>Vinicius Gabriel Prates Vaz</strong>. Passei cinco anos dentro de operações de
-        logística e produção — os últimos dois anos e sete meses liderando uma equipe de seis pessoas
-        na logística de venda direta do Grupo Boticário. Lá eu não só apontava o gargalo: eu construía
-        a ferramenta que o eliminava. Hoje curso Análise e Desenvolvimento de Sistemas e levo produtos
-        do banco de dados até o ar.
-      </p>
-      <div class="hero-acoes">
-        <a class="botao botao-forte" href="#escola-vlz">Ver os projetos funcionando</a>
-        <a class="botao" href="#contato">Falar comigo</a>
+    <div class="env hero-grade">
+      <div class="hero-col">
+        <p class="hero-sobrelinha">Curitiba&#8209;PR · disponível para remoto, híbrido ou mudança</p>
+        <h1 class="hero-titulo">
+          Eu operei o processo <em>antes</em> de escrever o software que o resolve.
+        </h1>
+        <p class="hero-texto">
+          Sou <strong>Vinicius Gabriel Prates Vaz</strong>. Passei cinco anos dentro de operações de
+          logística e produção — os últimos dois anos e sete meses liderando uma equipe de seis pessoas
+          na logística de venda direta do Grupo Boticário. Lá eu não só apontava o gargalo: eu construía
+          a ferramenta que o eliminava. Hoje curso Análise e Desenvolvimento de Sistemas e levo produtos
+          do banco de dados até o ar.
+        </p>
+        <div class="hero-acoes">
+          <a class="botao botao-forte" href="#escola-vlz">Ver os projetos funcionando</a>
+          <a class="botao" href="#contato">Falar comigo</a>
+        </div>
+        <ul class="hero-marcas" role="list">
+          <li><a href="https://github.com/Vine14181" rel="noopener">github.com/Vine14181</a></li>
+          <li><a href="https://www.linkedin.com/in/vinicius-gpv" rel="noopener">linkedin.com/in/vinicius-gpv</a></li>
+        </ul>
       </div>
-      <ul class="hero-marcas" role="list">
-        <li><a href="https://github.com/Vine14181" rel="noopener">github.com/Vine14181</a></li>
-        <li><a href="https://www.linkedin.com/in/vinicius-gpv" rel="noopener">linkedin.com/in/vinicius-gpv</a></li>
-      </ul>
+      <figure class="hero-foto">
+        <picture>
+          <source srcset="img/vinicius-480.webp 480w, img/vinicius-900.webp 900w" type="image/webp">
+          <img src="img/vinicius-480.jpg" srcset="img/vinicius-480.jpg 480w, img/vinicius-900.jpg 900w"
+               sizes="(max-width: 860px) 45vw, 300px" width="480" height="480"
+               alt="Retrato de Vinicius Gabriel Prates Vaz" fetchpriority="high">
+        </picture>
+      </figure>
     </div>
     <div class="hero-brilho" aria-hidden="true"></div>
   </section>
@@ -209,9 +219,9 @@
           e um assistente de estudo com IA. Está no ar e em uso, com o código em repositório privado.
         </p>
         <p class="projeto-nota">
-          Como o repositório é fechado e o sistema exige login, reconstruí as três telas principais
-          aqui embaixo — fiéis ao layout, às cores e ao comportamento reais. Elas funcionam de verdade:
-          clique, responda, converse.
+          Como o repositório é fechado e o sistema exige login, reconstruí aqui embaixo a navegação
+          inteira — as 5 áreas reais e as telas de aula, chat e prova dentro delas —, fiéis ao layout,
+          às cores e ao comportamento reais. Funciona de verdade: clique, responda, converse.
         </p>
       </div>
 
@@ -225,8 +235,9 @@
       <!-- ── DEMO ── -->
       <figure class="demo" id="demo-vlz">
         <figcaption class="demo-aviso">
-          <strong>Demonstração interativa.</strong> Reconstrução fiel das telas reais, rodando aqui no seu
-          navegador — os dados são de exemplo e nada é enviado a lugar nenhum. O sistema de verdade fica em
+          <strong>Demonstração interativa.</strong> Reconstrução fiel das 5 áreas reais de navegação —
+          Início, Meus cursos, Turma, Calendário e Perfil —, rodando aqui no seu navegador. Os dados são
+          de exemplo e nada é enviado a lugar nenhum. O sistema de verdade fica em
           <a href="https://escola-vlz.onrender.com" rel="noopener">escola-vlz.onrender.com</a> e exige login.
         </figcaption>
 
@@ -237,16 +248,20 @@
             <button class="janela-tema" type="button" id="vlz-tema" aria-label="Alternar o tema da demonstração">◐</button>
           </div>
 
-          <div class="janela-abas" role="tablist" aria-label="Telas da Escola VLZ">
-            <button role="tab" id="aba-aula" aria-controls="painel-aula" aria-selected="true" class="aba">Aula</button>
-            <button role="tab" id="aba-chat" aria-controls="painel-chat" aria-selected="false" class="aba" tabindex="-1">Chat com o professor</button>
-            <button role="tab" id="aba-prova" aria-controls="painel-prova" aria-selected="false" class="aba" tabindex="-1">Prova</button>
+          <div class="janela-abas" role="tablist" aria-label="Áreas da Escola VLZ">
+            <button role="tab" id="aba-dashboard" aria-controls="painel-dashboard" aria-selected="true" class="aba">Início</button>
+            <button role="tab" id="aba-cursos" aria-controls="painel-cursos" aria-selected="false" class="aba" tabindex="-1">Meus cursos</button>
+            <button role="tab" id="aba-turma" aria-controls="painel-turma" aria-selected="false" class="aba" tabindex="-1">Turma</button>
+            <button role="tab" id="aba-calendario" aria-controls="painel-calendario" aria-selected="false" class="aba" tabindex="-1">Calendário</button>
+            <button role="tab" id="aba-perfil" aria-controls="painel-perfil" aria-selected="false" class="aba" tabindex="-1">Perfil</button>
           </div>
 
           <div class="janela-tela vlz" id="vlz-tela">
-            <div role="tabpanel" id="painel-aula" aria-labelledby="aba-aula" class="painel"></div>
-            <div role="tabpanel" id="painel-chat" aria-labelledby="aba-chat" class="painel" hidden></div>
-            <div role="tabpanel" id="painel-prova" aria-labelledby="aba-prova" class="painel" hidden></div>
+            <div role="tabpanel" id="painel-dashboard" aria-labelledby="aba-dashboard" class="painel"></div>
+            <div role="tabpanel" id="painel-cursos" aria-labelledby="aba-cursos" class="painel" hidden></div>
+            <div role="tabpanel" id="painel-turma" aria-labelledby="aba-turma" class="painel" hidden></div>
+            <div role="tabpanel" id="painel-calendario" aria-labelledby="aba-calendario" class="painel" hidden></div>
+            <div role="tabpanel" id="painel-perfil" aria-labelledby="aba-perfil" class="painel" hidden></div>
           </div>
         </div>
       </figure>
@@ -259,7 +274,7 @@
           <p>
             Um contador em React é enfeite: a submissão é um POST comum, e bastava impedir o script de
             rodar para responder uma prova cronometrada com o tempo que quisesse. O relógio real é o
-            <code>startedAt</code> gravado no banco quando a tentativa começa, conferido no servidor na
+            carimbo de início gravado no banco quando a tentativa começa, conferido no servidor na
             hora de corrigir. Tentativa expirada é encerrada em branco — aproveitar respostas fora do
             tempo tornaria o cronômetro decorativo.
           </p>
@@ -276,7 +291,7 @@
         <article class="cartao">
           <h4>Força bruta barrada por e-mail e por IP</h4>
           <p>
-            Cada tentativa de login vira uma linha em <code>LoginAttempt</code>, com o IP real
+            Cada tentativa de login é registrada com o IP real
             atrás do proxy. A trava conta falhas nos dois eixos — não adianta trocar de e-mail nem
             de conta —, zera no acerto e poda registros antigos. Há também log de auditoria e teto
             de uso da IA por usuário.
@@ -339,8 +354,9 @@
             <div class="fone-tela atento" id="atento-tela"></div>
           </div>
           <figcaption class="demo-aviso demo-aviso-fone">
-            <strong>Experimente.</strong> Roda local, sem cadastro e sem enviar nada. No app real os
-            micro&#8209;passos vêm do modelo de IA; aqui são exemplos gravados, para dar o gosto da coisa.
+            <strong>Experimente.</strong> Roda local, sem cadastro e sem enviar nada — a "IA" aqui é
+            simulada com respostas gravadas. Quer testar com o modelo de verdade, por texto ou por voz?
+            <a href="https://atento-tan.vercel.app" rel="noopener">Abra o app real</a> e crie uma conta.
           </figcaption>
         </figure>
       </div>

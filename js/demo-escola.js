@@ -1,42 +1,140 @@
 /* =========================================================================
-   Demo Escola VLZ — reconstrução das três telas principais.
+   Demo Escola VLZ — reconstrução das 5 áreas reais de navegação do sistema
+   (Início, Meus cursos, Turma, Calendário, Perfil), com as três telas mais
+   ricas — aula, chat e prova — totalmente interativas.
 
-   Roda 100% local: nada sai do navegador. As telas seguem o layout, os
-   tokens de cor e o comportamento do sistema real (Next.js + Prisma), que
-   fica em escola-vlz.onrender.com e exige login.
+   Roda 100% local: nada sai do navegador, exceto o vídeo do YouTube, que só
+   carrega se a pessoa clicar em "reproduzir" (facade sem requisição alguma
+   até esse clique). Os identificadores nas rotas abaixo são fictícios — não
+   correspondem a nenhum registro real do sistema em produção.
    ========================================================================= */
 (function () {
   "use strict";
 
-  const URLS = {
-    aula:  "escola-vlz.onrender.com/cursos/ia-aplicada/aula/cms9csqyk0002…",
-    chat:  "escola-vlz.onrender.com/turma/cms9csocl0004…-turma-01/chat",
-    prova: "escola-vlz.onrender.com/cursos/ia-aplicada/provas/cmtnp3xsr0007…",
+  const ROTAS = {
+    dashboard:  "escola-vlz.onrender.com/dashboard",
+    cursos:     "escola-vlz.onrender.com/cursos",
+    aula:       "escola-vlz.onrender.com/cursos/ia-aplicada/aula/onde-a-ia-cabe-no-processo",
+    provas:     "escola-vlz.onrender.com/cursos/ia-aplicada/provas/prova-modulo-2",
+    turmaLista: "escola-vlz.onrender.com/turma",
+    chat:       "escola-vlz.onrender.com/turma/turma-01-ia-aplicada/chat",
+    calendario: "escola-vlz.onrender.com/calendario",
+    perfil:     "escola-vlz.onrender.com/perfil",
   };
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  /* ── tela 1: aula ─────────────────────────────────────────────────── */
+  /* ================================================================
+     ÍNCIO (dashboard)
+     ================================================================ */
+  function telaDashboard(painel, ir) {
+    painel.innerHTML = `
+      <div class="vlz-env">
+        <h1 class="vlz-h1" style="margin-top:0">Olá! 👋</h1>
+        <p class="vlz-trilha">Bem-vindo(a) de volta à sua plataforma de estudos.</p>
+
+        <div class="vlz-card-curso" data-ir-curso tabindex="0" role="button">
+          <div>
+            <h3>IA Aplicada na Operação</h3>
+            <p class="vlz-trilha">Turma 01</p>
+            <div class="vlz-progresso">
+              <div class="vlz-progresso-barra"><span style="width:38%"></span></div>
+              <span class="vlz-progresso-txt">5/13 aulas · 38%</span>
+            </div>
+          </div>
+          <span class="vlz-seta">›</span>
+        </div>
+
+        <a class="vlz-banner" href="#" data-ir-provas>
+          <span class="vlz-banner-ico">📄</span>
+          <span>
+            <strong>1 prova disponível</strong>
+            <span class="vlz-trilha" style="display:block">Corrigida na hora, com o resultado na tela.</span>
+          </span>
+          <span class="vlz-badge">1</span>
+        </a>
+      </div>`;
+
+    painel.querySelector("[data-ir-curso]").addEventListener("click", () => ir("cursos"));
+    painel.querySelector("[data-ir-provas]").addEventListener("click", (e) => {
+      e.preventDefault(); ir("cursos", "prova");
+    });
+  }
+
+  /* ================================================================
+     MEUS CURSOS — currículo, aula e prova
+     ================================================================ */
+  const MODULOS = [
+    { titulo: "Módulo 1 — Fundamentos", aulas: [
+      { titulo: "O que muda com IA generativa", feita: true },
+      { titulo: "Onde a IA cabe num processo real", atual: true },
+    ]},
+    { titulo: "Módulo 2 — Aplicação prática", aulas: [
+      { titulo: "Prompt como especificação", feita: false },
+      { titulo: "Avaliando a saída do modelo", feita: false },
+    ]},
+  ];
+
+  function telaCurriculo(painel, ir) {
+    painel.innerHTML = `
+      <div class="vlz-env">
+        <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-dashboard>← Início</a>
+        <h1 class="vlz-h1">IA Aplicada na Operação</h1>
+        <div class="vlz-progresso" style="margin-top:.6rem">
+          <div class="vlz-progresso-barra"><span style="width:38%"></span></div>
+          <span class="vlz-progresso-txt">5/13 aulas concluídas · 38%</span>
+        </div>
+
+        <a class="vlz-banner" href="#" data-ir-provas style="margin-top:1.1rem">
+          <span class="vlz-banner-ico">📄</span>
+          <span><strong>1 prova disponível</strong>
+            <span class="vlz-trilha" style="display:block">Ainda sem tentativa.</span></span>
+          <span class="vlz-badge">1</span>
+        </a>
+
+        <div class="vlz-mods">
+          ${MODULOS.map((m) => `
+            <div class="vlz-mod">
+              <h3>${esc(m.titulo)}</h3>
+              <ul class="vlz-mod-lista">
+                ${m.aulas.map((a) => `
+                  <li class="vlz-mod-aula ${a.atual ? "atual" : ""}" ${a.atual ? "data-ir-aula" : ""}
+                      role="${a.atual ? "button" : ""}" tabindex="${a.atual ? "0" : "-1"}">
+                    <span class="vlz-mod-ico">${a.feita ? "✓" : a.atual ? "▶" : "○"}</span>
+                    <span>${esc(a.titulo)}</span>
+                    ${a.atual ? '<span class="vlz-mod-tag">assistindo</span>' : ""}
+                  </li>`).join("")}
+              </ul>
+            </div>`).join("")}
+        </div>
+      </div>`;
+
+    painel.querySelector("[data-voltar-dashboard]").addEventListener("click", () => ir("dashboard"));
+    painel.querySelector("[data-ir-provas]").addEventListener("click", (e) => { e.preventDefault(); ir("cursos", "prova"); });
+    const aulaAtual = painel.querySelector("[data-ir-aula]");
+    if (aulaAtual) aulaAtual.addEventListener("click", () => ir("cursos", "aula"));
+  }
+
   const CHECKLIST = [
     "Sei explicar a diferença entre um modelo que gera texto e um que decide uma ação.",
     "Consigo identificar, num processo que conheço, onde a IA entra e onde ela atrapalha.",
     "Escrevi pelo menos um prompt com papel, contexto, restrição e formato de saída.",
   ];
 
-  function telaAula(painel) {
+  function telaAula(painel, ir) {
     painel.innerHTML = `
       <div class="vlz-env">
-        <a class="vlz-volta" href="#demo-vlz" onclick="return false">← IA Aplicada na Operação</a>
+        <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-curriculo>← IA Aplicada na Operação</a>
         <h1 class="vlz-h1">Onde a IA cabe num processo real</h1>
-        <p class="vlz-trilha">Módulo 2 · Fundamentos aplicados</p>
+        <p class="vlz-trilha">Módulo 1 · Fundamentos</p>
 
-        <div class="vlz-video">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.6" aria-hidden="true">
-            <path d="M2 2l20 20M10.7 5.1A9 9 0 0 1 22 12c0 1.6-.4 3-1.2 4.3M6.3 6.3A9 9 0 0 0 2 12a9 9 0 0 0 9 9 8.9 8.9 0 0 0 5.7-2"/>
-          </svg>
-          <span>Vídeo em produção — em breve disponível aqui.</span>
+        <div class="vlz-video" id="vlz-video-caixa">
+          <div class="vlz-video-facade" id="vlz-video-facade">
+            <button class="vlz-video-play" type="button" id="vlz-video-btn" aria-label="Reproduzir vídeo">▶</button>
+            <p class="vlz-video-titulo">Diferença entre IA, Automação e Machine Learning</p>
+            <p class="vlz-video-canal">Vinicius Vaz · YouTube</p>
+          </div>
         </div>
 
         <div class="vlz-barra">
@@ -73,11 +171,6 @@
 
           <p>Na prática, quase todo ganho real de operação está nos dois primeiros. O terceiro é
              o que rende demonstração bonita e incidente feio.</p>
-
-          <h3>O custo escondido</h3>
-          <p>Um modelo erra em silêncio. Uma planilha com fórmula errada também, mas a planilha
-             erra sempre igual — dá para achar. O modelo erra <em>às vezes</em>, e isso muda o tipo
-             de controle que você precisa: amostragem, e não conferência total.</p>
         </article>
 
         <div class="vlz-ex">
@@ -99,22 +192,35 @@
         </div>
       </div>`;
 
+    painel.querySelector("[data-voltar-curriculo]").addEventListener("click", () => ir("cursos"));
+
     const done = painel.querySelector("#vlz-done");
     done.addEventListener("click", () => {
       const ativo = done.getAttribute("aria-pressed") === "true";
       done.setAttribute("aria-pressed", String(!ativo));
       done.textContent = ativo ? "Marcar como concluída" : "✓ Aula concluída";
     });
-
     painel.querySelector("#vlz-ia").addEventListener("click", (e) => {
       const b = e.currentTarget;
       b.textContent = "✨ Resumo e flashcards gerados pela IA";
       b.disabled = true;
       b.style.opacity = ".65";
     });
+
+    // Facade sem requisição: só carrega o iframe do YouTube quando clicado.
+    painel.querySelector("#vlz-video-btn").addEventListener("click", () => {
+      const caixa = painel.querySelector("#vlz-video-caixa");
+      caixa.classList.add("vlz-video--tocando");
+      caixa.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/fpNtmyq7SsM?autoplay=1&rel=0"
+        title="Diferença entre IA, Automação e Machine Learning — Vinicius Vaz"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe>`;
+    });
   }
 
-  /* ── tela 2: chat ─────────────────────────────────────────────────── */
+  /* ================================================================
+     TURMA — landing + chat
+     ================================================================ */
   const HORA = (min) => {
     const d = new Date(Date.now() - min * 60000);
     return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -127,7 +233,6 @@
     { autor: "Você",                  eu: true,  texto: "Faz sentido. No estoque, estornar uma saída no sistema é fácil, mas a caixa já saiu na carreta.", min: 41 },
     { autor: "Prof. Rafael Meireles", eu: false, texto: "Exatamente esse é o ponto. Guarde esse exemplo, ele cai na prova. 😄", min: 39 },
   ];
-
   const RESPOSTAS = [
     "Boa! Anota isso no seu exercício, é exatamente o raciocínio que eu quero ver.",
     "Perfeito. Quem quiser aprofundar, tem um material extra no módulo 3.",
@@ -135,22 +240,39 @@
     "Isso mesmo. Traz esse exemplo na próxima aula ao vivo, vale a pena discutir com a turma.",
   ];
 
-  function telaChat(painel) {
+  function telaTurmaLista(painel, ir) {
+    painel.innerHTML = `
+      <div class="vlz-env">
+        <h1 class="vlz-h1" style="margin-top:0">Minhas turmas</h1>
+        <div class="vlz-card-curso" data-ir-chat tabindex="0" role="button">
+          <div>
+            <h3>IA Aplicada na Operação — Turma 01</h3>
+            <p class="vlz-trilha">3 mensagens novas desde ontem</p>
+          </div>
+          <span class="vlz-seta">›</span>
+        </div>
+      </div>`;
+    painel.querySelector("[data-ir-chat]").addEventListener("click", () => ir("turma", "chat"));
+  }
+
+  function telaChat(painel, ir) {
     painel.innerHTML = `
       <div class="vlz-chat">
         <div class="vlz-chat-topo">
-          <a class="vlz-volta" href="#demo-vlz" onclick="return false">← Minhas turmas</a>
+          <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-turma>← Minhas turmas</a>
           <h2>IA Aplicada na Operação — Turma 01</h2>
           <p>Conversa aberta entre todos os alunos desta turma e quem responde por ela.</p>
         </div>
         <div class="vlz-msgs" id="vlz-msgs"></div>
-        <div class="vlz-sse"><i></i> conectado por SSE · <code>/api/chat/[channelId]/stream</code></div>
+        <div class="vlz-sse"><i></i> conectado por SSE · rota dedicada de streaming</div>
         <form class="vlz-envio" id="vlz-form">
           <input id="vlz-input" placeholder="Escreva uma mensagem…" autocomplete="off"
                  aria-label="Mensagem para a turma">
           <button class="vlz-btn vlz-btn-forte" type="submit">Enviar</button>
         </form>
       </div>`;
+
+    painel.querySelector("[data-voltar-turma]").addEventListener("click", () => ir("turma"));
 
     const lista = painel.querySelector("#vlz-msgs");
     let resposta = 0;
@@ -177,8 +299,6 @@
       campo.value = "";
       pinta({ eu: true, texto: txt, hora: HORA(0) });
 
-      // No sistema real esta resposta chega pelo EventSource, empurrada pelo
-      // servidor. Aqui ela é simulada só para mostrar o comportamento.
       const dig = document.createElement("div");
       dig.className = "vlz-digitando";
       dig.textContent = "Prof. Rafael está digitando…";
@@ -193,7 +313,9 @@
     });
   }
 
-  /* ── tela 3: prova ────────────────────────────────────────────────── */
+  /* ================================================================
+     PROVA
+     ================================================================ */
   const QUESTOES = [
     {
       prompt: "Numa operação de estoque, qual destas é a melhor primeira candidata à automação com IA?",
@@ -211,7 +333,7 @@
              "Porque a submissão é um endpoint comum e pode ser chamada sem o contador rodar",
              "Porque o React perde o estado ao trocar de aba"],
       certa: 2,
-      porque: "O relógio confiável é o startedAt gravado no banco e conferido no servidor.",
+      porque: "O relógio confiável é o carimbo de início gravado no banco e conferido no servidor.",
     },
     {
       prompt: "Um modelo de linguagem erra “às vezes”. Que tipo de controle isso exige?",
@@ -235,7 +357,7 @@
 
   const SEG_TOTAL = 240; // 4 minutos, para a demonstração
 
-  function telaProva(painel) {
+  function telaProva(painel, ir) {
     let respostas = {};
     let restante = SEG_TOTAL;
     let timer = null;
@@ -249,7 +371,7 @@
     function pintaProva() {
       painel.innerHTML = `
         <div class="vlz-env">
-          <a class="vlz-volta" href="#demo-vlz" onclick="return false">← Provas do curso</a>
+          <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-curriculo>← IA Aplicada na Operação</a>
           <h1 class="vlz-h1">Prova do Módulo 2</h1>
           <p class="vlz-trilha">Tentativa 1 de 2 · nota mínima 60%</p>
 
@@ -281,6 +403,8 @@
           </p>
         </div>`;
 
+      painel.querySelector("[data-voltar-curriculo]").addEventListener("click", () => { clearInterval(timer); ir("cursos"); });
+
       painel.querySelectorAll('input[type="radio"]').forEach((r) => {
         r.addEventListener("change", () => {
           respostas[r.name] = Number(r.value);
@@ -306,7 +430,6 @@
       enviada = true;
       clearInterval(timer);
 
-      // Espelha a regra do servidor: tentativa expirada é encerrada em branco.
       const finais = expirou ? {} : respostas;
       let acertos = 0;
       QUESTOES.forEach((q, i) => { if (finais["q" + i] === q.certa) acertos++; });
@@ -328,15 +451,17 @@
                       </div>`;
             }).join("")}
           </div>
-          <button class="vlz-btn" type="button" id="vlz-refazer" style="margin-top:1.4rem">
-            Refazer a demonstração
-          </button>
+          <div class="vlz-btns" style="justify-content:center;margin-top:1.4rem">
+            <button class="vlz-btn" type="button" id="vlz-refazer">Refazer a demonstração</button>
+            <button class="vlz-btn" type="button" id="vlz-voltar-curso">Voltar ao curso</button>
+          </div>
         </div>`;
 
       painel.querySelector("#vlz-refazer").addEventListener("click", () => {
         respostas = {}; restante = SEG_TOTAL; enviada = false;
         pintaProva(); timer = setInterval(tick, 1000);
       });
+      painel.querySelector("#vlz-voltar-curso").addEventListener("click", () => ir("cursos"));
     }
 
     pintaProva();
@@ -345,48 +470,160 @@
     return () => clearInterval(timer);
   }
 
-  /* ── montagem e abas ──────────────────────────────────────────────── */
+  /* ================================================================
+     CALENDÁRIO
+     ================================================================ */
+  function telaCalendario(painel) {
+    const hoje = new Date();
+    const ano = hoje.getFullYear(), mes = hoje.getMonth();
+    const nomeMes = hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+    const totalDias = new Date(ano, mes + 1, 0).getDate();
+
+    // Eventos fictícios fixados em dias plausíveis do mês corrente.
+    const eventos = {
+      [Math.min(10, totalDias)]: { titulo: "Aula ao vivo — Módulo 3", tipo: "LIVE" },
+      [Math.min(18, totalDias)]: { titulo: "Prova do Módulo 2 fecha", tipo: "PRAZO" },
+      [Math.min(24, totalDias)]: { titulo: "Live de dúvidas com o professor", tipo: "LIVE" },
+    };
+
+    let celulas = "";
+    for (let i = 0; i < primeiroDiaSemana; i++) celulas += `<div class="vlz-cal-dia vlz-cal-vazio"></div>`;
+    for (let d = 1; d <= totalDias; d++) {
+      const ev = eventos[d];
+      const hojeMarcado = d === hoje.getDate();
+      celulas += `
+        <div class="vlz-cal-dia ${hojeMarcado ? "vlz-cal-hoje" : ""} ${ev ? "vlz-cal-tem-evento" : ""}"
+             ${ev ? `data-dia="${d}" role="button" tabindex="0"` : ""}>
+          <span>${d}</span>${ev ? '<i class="vlz-cal-ponto"></i>' : ""}
+        </div>`;
+    }
+
+    painel.innerHTML = `
+      <div class="vlz-env">
+        <div class="vlz-cal-cabeca">
+          <div>
+            <h1 class="vlz-h1" style="margin-top:0">Calendário</h1>
+            <p class="vlz-trilha">Aulas ao vivo, prazos de prova e avisos da sua turma.</p>
+          </div>
+          <button class="vlz-btn" type="button" id="vlz-ics">⭳ Exportar (.ics)</button>
+        </div>
+        <p class="vlz-cal-mes">${esc(nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1))}</p>
+        <div class="vlz-cal-semana">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div class="vlz-cal-grade">${celulas}</div>
+        <div id="vlz-cal-detalhe" class="vlz-cal-detalhe" hidden></div>
+      </div>`;
+
+    const detalhe = painel.querySelector("#vlz-cal-detalhe");
+    painel.querySelectorAll("[data-dia]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const ev = eventos[el.dataset.dia];
+        detalhe.hidden = false;
+        detalhe.innerHTML = `<strong>${esc(String(el.dataset.dia))} de ${esc(nomeMes)}</strong> — ${esc(ev.titulo)}`;
+      });
+    });
+    painel.querySelector("#vlz-ics").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      b.textContent = "✓ .ics gerado (demonstração)";
+      setTimeout(() => { b.textContent = "⭳ Exportar (.ics)"; }, 1800);
+    });
+  }
+
+  /* ================================================================
+     PERFIL
+     ================================================================ */
+  function telaPerfil(painel) {
+    painel.innerHTML = `
+      <div class="vlz-env">
+        <h1 class="vlz-h1" style="margin-top:0">Perfil</h1>
+        <div class="vlz-perfil-card">
+          <div class="vlz-perfil-nome">Estudante Demonstração</div>
+          <div class="vlz-trilha">estudante@demonstracao.com</div>
+          <div class="vlz-perfil-linha"><span>Turma</span><strong>IA Aplicada na Operação — Turma 01</strong></div>
+          <div class="vlz-perfil-linha"><span>Aulas concluídas</span><strong>5 de 13</strong></div>
+          <div class="vlz-perfil-linha"><span>Sequência de estudo</span><strong>4 dias 🔥</strong></div>
+          <button class="vlz-btn" type="button" id="vlz-sair" style="margin-top:1rem">Sair</button>
+          <p class="vlz-nota-demo" id="vlz-nota-sair" hidden>
+            Isso aqui é só uma demonstração — no app real isso encerraria sua sessão.
+          </p>
+        </div>
+      </div>`;
+
+    painel.querySelector("#vlz-sair").addEventListener("click", () => {
+      painel.querySelector("#vlz-nota-sair").hidden = false;
+    });
+  }
+
+  /* ================================================================
+     roteador e montagem das 5 abas reais
+     ================================================================ */
   window.DemoEscola = function iniciar() {
     const tela = document.getElementById("vlz-tela");
     if (!tela) return;
 
     const abas = [...document.querySelectorAll("#demo-vlz .aba")];
     const paineis = {
-      "aba-aula":  document.getElementById("painel-aula"),
-      "aba-chat":  document.getElementById("painel-chat"),
-      "aba-prova": document.getElementById("painel-prova"),
+      "aba-dashboard":  document.getElementById("painel-dashboard"),
+      "aba-cursos":     document.getElementById("painel-cursos"),
+      "aba-turma":      document.getElementById("painel-turma"),
+      "aba-calendario": document.getElementById("painel-calendario"),
+      "aba-perfil":     document.getElementById("painel-perfil"),
     };
     const barra = document.getElementById("vlz-url");
-    let pararProva = null;
-    const montado = {};
+    let pararTimer = null;
 
-    function monta(id) {
-      if (montado[id]) return;
-      montado[id] = true;
-      if (id === "aba-aula") telaAula(paineis[id]);
-      if (id === "aba-chat") telaChat(paineis[id]);
+    // sub-navegação interna de "cursos" e "turma"
+    const subCursos = { atual: "curriculo" };
+    const subTurma = { atual: "lista" };
+
+    function renderCursos() {
+      if (pararTimer) { pararTimer(); pararTimer = null; }
+      const p = paineis["aba-cursos"];
+      const ir2 = (secaoOuSub, sub) => {
+        if (secaoOuSub !== "cursos") { selecionaAba("aba-" + secaoOuSub); return; }
+        subCursos.atual = sub; renderCursos();
+      };
+      if (subCursos.atual === "aula") { telaAula(p, ir2); barra.textContent = ROTAS.aula; }
+      else if (subCursos.atual === "prova") { pararTimer = telaProva(p, ir2); barra.textContent = ROTAS.provas; }
+      else { telaCurriculo(p, ir2); barra.textContent = ROTAS.cursos; }
     }
 
-    function seleciona(id) {
+    function renderTurma() {
+      const p = paineis["aba-turma"];
+      const ir2 = (secaoOuSub, sub) => {
+        if (secaoOuSub !== "turma") { selecionaAba("aba-" + secaoOuSub); return; }
+        subTurma.atual = sub; renderTurma();
+      };
+      if (subTurma.atual === "chat") { telaChat(p, ir2); barra.textContent = ROTAS.chat; }
+      else { telaTurmaLista(p, ir2); barra.textContent = ROTAS.turmaLista; }
+    }
+
+    const irGlobal = (secao, sub) => {
+      if (secao === "cursos" && sub) subCursos.atual = sub;
+      if (secao === "turma" && sub) subTurma.atual = sub;
+      selecionaAba("aba-" + secao);
+    };
+
+    function selecionaAba(id) {
       abas.forEach((a) => {
         const ativa = a.id === id;
         a.setAttribute("aria-selected", String(ativa));
         a.tabIndex = ativa ? 0 : -1;
         paineis[a.id].hidden = !ativa;
       });
-      barra.textContent = id === "aba-aula" ? URLS.aula : id === "aba-chat" ? URLS.chat : URLS.prova;
+      if (id !== "aba-cursos" && pararTimer) { pararTimer(); pararTimer = null; }
 
-      if (pararProva) { pararProva(); pararProva = null; }
-      if (id === "aba-prova") {
-        // Recomeça a cada visita: um cronômetro rodando escondido não demonstra nada.
-        pararProva = telaProva(paineis["aba-prova"]);
-      } else {
-        monta(id);
-      }
+      if (id === "aba-dashboard") { telaDashboard(paineis[id], irGlobal); barra.textContent = ROTAS.dashboard; }
+      else if (id === "aba-cursos") renderCursos();
+      else if (id === "aba-turma") renderTurma();
+      else if (id === "aba-calendario") { telaCalendario(paineis[id]); barra.textContent = ROTAS.calendario; }
+      else if (id === "aba-perfil") { telaPerfil(paineis[id]); barra.textContent = ROTAS.perfil; }
     }
 
     abas.forEach((a) => {
-      a.addEventListener("click", () => seleciona(a.id));
+      a.addEventListener("click", () => selecionaAba(a.id));
       a.addEventListener("keydown", (e) => {
         const i = abas.indexOf(a);
         let alvo = null;
@@ -394,7 +631,7 @@
         if (e.key === "ArrowLeft") alvo = abas[(i - 1 + abas.length) % abas.length];
         if (e.key === "Home") alvo = abas[0];
         if (e.key === "End") alvo = abas[abas.length - 1];
-        if (alvo) { e.preventDefault(); seleciona(alvo.id); alvo.focus(); }
+        if (alvo) { e.preventDefault(); selecionaAba(alvo.id); alvo.focus(); }
       });
     });
 
@@ -407,7 +644,6 @@
         atual ? "Mudar a demonstração para o tema escuro" : "Mudar a demonstração para o tema claro");
     });
 
-    monta("aba-aula");
-    barra.textContent = URLS.aula;
+    selecionaAba("aba-dashboard");
   };
 })();
