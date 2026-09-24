@@ -1,5 +1,5 @@
 /* =========================================================================
-   main.js — tema, navegação, revelações e arranque das demonstrações.
+   main.js · tema, navegação, revelações e arranque das demonstrações.
    ========================================================================= */
 (function () {
   "use strict";
@@ -16,7 +16,7 @@
   }
 
   // Sem preferência salva, segue o sistema. O atributo só aparece na escolha
-  // explícita — é o que permite o CSS cair no @media do sistema por padrão.
+  // explícita, que é o que permite o CSS cair no @media do sistema por padrão.
   try {
     const salvo = localStorage.getItem(CHAVE);
     if (salvo === "claro" || salvo === "escuro") aplica(salvo);

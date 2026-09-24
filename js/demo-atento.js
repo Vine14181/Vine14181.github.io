@@ -1,5 +1,5 @@
 /* =========================================================================
-   Demo Atento — espelha a tela real do app: cabeçalho com o motor de IA,
+   Demo Atento · espelha a tela real do app: cabeçalho com o motor de IA,
    Brain Dump com botão de gravar, os quatro atalhos rápidos, o Disjuntor em
    destaque, a barra "Fale com a IA…" e os 5 ícones de navegação (Diário,
    Tarefas, Início, Hábitos, Perfil).
@@ -53,12 +53,12 @@
       "Leia só os títulos das seções e escolha UMA.",
       "Ponha 12 minutos no cronômetro e leia só essa seção.",
       "Escreva duas linhas do que entendeu, com suas palavras.",
-      "Levante e beba água — a próxima seção fica para depois.",
+      "Levante e beba água. A próxima seção fica para depois.",
     ]},
     { chave: /organizar|arrumar|limpar|foto|pasta|quarto/i, passos: [
       "Escolha um canto só. Ignore o resto do ambiente.",
       "Separe em três montes: fica, sai, decido depois.",
-      "Resolva o monte “sai” agora — jogue fora ou guarde.",
+      "Resolva o monte “sai” agora. Jogue fora ou guarde.",
       "Pare aqui. O “decido depois” é problema de outro dia.",
     ]},
     { chave: /marcar|agendar|ligar|consulta|dentista|médico|medico/i, passos: [
@@ -69,14 +69,14 @@
     ]},
   ];
   const GENERICO = [
-    "Escreva a primeira ação física dessa tarefa — algo que se faz com as mãos.",
+    "Escreva a primeira ação física dessa tarefa, algo que se faz com as mãos.",
     "Deixe na mesa tudo que essa ação precisa, e só isso.",
     "Ponha 10 minutos no cronômetro e faça só essa parte.",
     "Ao apitar, decida: continuo mais 10 ou paro por hoje?",
   ];
   const receita = (txt) => (RECEITAS.find((r) => r.chave.test(txt)) || { passos: GENERICO }).passos;
 
-  // Frases "ouvidas" pelo mic — giram a cada toque, para não repetir sempre a mesma.
+  // Frases "ouvidas" pelo mic, giram a cada toque, para não repetir sempre a mesma.
   const FALAS = [
     "preciso responder o cliente sobre o pedido atrasado",
     "lembrar de pagar o boleto do cartão amanhã",
@@ -141,7 +141,7 @@
   function pintaInicio() {
     return `
       <h2 class="at-titulo-grande">O que você precisa<br>tirar da cabeça?</h2>
-      <p class="at-sub">Fale ou digite — a IA organiza pra você.</p>
+      <p class="at-sub">Fale ou digite. A IA organiza pra você.</p>
 
       <div class="at-mic-area">
         <button class="at-mic ${gravando ? "gravando" : ""}" type="button" data-mic
@@ -260,7 +260,7 @@
         <div class="at-perfil-linha"><span>Maior sequência de hábito</span><strong>${maiorStreak} dias 🔥</strong></div>
         <div class="at-perfil-linha"><span>Tema</span><strong>Escuro</strong></div>
         <button class="at-acao at-acao-perigo" type="button" id="at-sair" style="margin-top:1rem;width:100%">Sair</button>
-        <p class="at-nota-demo" id="at-nota-sair" hidden>Isso aqui é só uma demonstração — no app real isso encerraria sua sessão.</p>
+        <p class="at-nota-demo" id="at-nota-sair" hidden>Isso aqui é só uma demonstração. No app real isso encerraria sua sessão.</p>
       </div>`;
   }
 

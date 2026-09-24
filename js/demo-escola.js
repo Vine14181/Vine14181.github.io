@@ -1,11 +1,11 @@
 /* =========================================================================
-   Demo Escola VLZ — reconstrução das 5 áreas reais de navegação do sistema
+   Demo Escola VLZ · reconstrução das 5 áreas reais de navegação do sistema
    (Início, Meus cursos, Turma, Calendário, Perfil), com as três telas mais
-   ricas — aula, chat e prova — totalmente interativas.
+   ricas (aula, chat e prova) totalmente interativas.
 
    Roda 100% local: nada sai do navegador, exceto o vídeo do YouTube, que só
    carrega se a pessoa clicar em "reproduzir" (facade sem requisição alguma
-   até esse clique). Os identificadores nas rotas abaixo são fictícios — não
+   até esse clique). Os identificadores nas rotas abaixo são fictícios, não
    correspondem a nenhum registro real do sistema em produção.
    ========================================================================= */
 (function () {
@@ -58,7 +58,7 @@
         <h3 class="vlz-sub-titulo">Próximos da sua turma</h3>
         <ul class="vlz-agenda">
           <li><span class="vlz-agenda-tipo vlz-agenda-live">ao vivo</span>
-              <span>Aula ao vivo — Módulo 3</span><span class="vlz-agenda-data">dia 10</span></li>
+              <span>Aula ao vivo · Módulo 3</span><span class="vlz-agenda-data">dia 10</span></li>
           <li><span class="vlz-agenda-tipo vlz-agenda-prazo">prazo</span>
               <span>Prova do Módulo 2 fecha</span><span class="vlz-agenda-data">dia 18</span></li>
           <li><span class="vlz-agenda-tipo vlz-agenda-live">ao vivo</span>
@@ -73,14 +73,14 @@
   }
 
   /* ================================================================
-     MEUS CURSOS — currículo, aula e prova
+     MEUS CURSOS · currículo, aula e prova
      ================================================================ */
   const MODULOS = [
-    { titulo: "Módulo 1 — Fundamentos", aulas: [
+    { titulo: "Módulo 1 · Fundamentos", aulas: [
       { titulo: "O que muda com IA generativa", feita: true },
       { titulo: "Onde a IA cabe num processo real", atual: true },
     ]},
-    { titulo: "Módulo 2 — Aplicação prática", aulas: [
+    { titulo: "Módulo 2 · Aplicação prática", aulas: [
       { titulo: "Prompt como especificação", feita: false },
       { titulo: "Avaliando a saída do modelo", feita: false },
     ]},
@@ -164,23 +164,23 @@
 
         <div class="vlz-obj">
           <strong>Objetivo da aula:</strong> reconhecer, num processo que você já opera,
-          os pontos em que um modelo de linguagem agrega valor — e os pontos em que ele
+          os pontos em que um modelo de linguagem agrega valor, e os pontos em que ele
           só adiciona risco.
         </div>
 
         <article class="vlz-prosa">
           <p>Toda automação começa com a mesma pergunta errada: <em>“onde eu coloco a IA?”</em>
-             A pergunta certa é anterior — <strong>qual decisão desse processo é cara, repetitiva
+             A pergunta certa é anterior. <strong>Qual decisão desse processo é cara, repetitiva
              e reversível?</strong> Cara justifica o esforço. Repetitiva dá volume para valer a
              pena. Reversível é o que permite errar sem quebrar nada.</p>
 
           <h3>Os três tipos de tarefa</h3>
           <ul>
-            <li><strong>Transformar</strong> — o texto entra num formato e sai em outro. Resumo de
+            <li><strong>Transformar.</strong> O texto entra num formato e sai em outro. Resumo de
                 ocorrência, padronização de descrição de item, extração de campo de uma nota.</li>
-            <li><strong>Classificar</strong> — dado um item, escolher entre categorias conhecidas.
+            <li><strong>Classificar.</strong> Dado um item, escolher entre categorias conhecidas.
                 Triagem de chamado, motivo de devolução, prioridade de pedido.</li>
-            <li><strong>Decidir e agir</strong> — o modelo escolhe e executa. É onde mora o risco:
+            <li><strong>Decidir e agir.</strong> O modelo escolhe e executa. É onde mora o risco:
                 exige limite, registro e um humano no caminho.</li>
           </ul>
 
@@ -227,14 +227,14 @@
       const caixa = painel.querySelector("#vlz-video-caixa");
       caixa.classList.add("vlz-video--tocando");
       caixa.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/fpNtmyq7SsM?autoplay=1&rel=0"
-        title="Diferença entre IA, Automação e Machine Learning — Vinicius Vaz"
+        title="Diferença entre IA, Automação e Machine Learning · Vinicius Vaz"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe>`;
     });
   }
 
   /* ================================================================
-     TURMA — landing + chat
+     TURMA · landing + chat
      ================================================================ */
   const HORA = (min) => {
     const d = new Date(Date.now() - min * 60000);
@@ -244,7 +244,7 @@
   const MSGS = [
     { autor: "Prof. Rafael Meireles", eu: false, texto: "Pessoal, subi os slides da aula 2 nos materiais. Quem não conseguiu abrir me avisa aqui.", min: 52 },
     { autor: "Camila Andrade",        eu: false, texto: "Abriu certinho, professor. Uma dúvida: no exercício, “reversível” vale para decisão que dá pra desfazer no sistema ou também no processo físico?", min: 47 },
-    { autor: "Prof. Rafael Meireles", eu: false, texto: "Boa pergunta. Vale para o processo inteiro. Se desfazer custa caro no mundo real, não é reversível — mesmo que o sistema deixe apagar o registro.", min: 45 },
+    { autor: "Prof. Rafael Meireles", eu: false, texto: "Boa pergunta. Vale para o processo inteiro. Se desfazer custa caro no mundo real, não é reversível, mesmo que o sistema deixe apagar o registro.", min: 45 },
     { autor: "Você",                  eu: true,  texto: "Faz sentido. No estoque, estornar uma saída no sistema é fácil, mas a caixa já saiu na carreta.", min: 41 },
     { autor: "Prof. Rafael Meireles", eu: false, texto: "Exatamente esse é o ponto. Guarde esse exemplo, ele cai na prova. 😄", min: 39 },
   ];
@@ -261,7 +261,7 @@
         <h1 class="vlz-h1" style="margin-top:0">Minhas turmas</h1>
         <button type="button" class="vlz-card-curso" data-ir-chat>
           <div>
-            <h3>IA Aplicada na Operação — Turma 01</h3>
+            <h3>IA Aplicada na Operação · Turma 01</h3>
             <p class="vlz-trilha">3 mensagens novas desde ontem</p>
           </div>
           <span class="vlz-seta">›</span>
@@ -275,7 +275,7 @@
       <div class="vlz-chat">
         <div class="vlz-chat-topo">
           <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-turma>← Minhas turmas</a>
-          <h2>IA Aplicada na Operação — Turma 01</h2>
+          <h2>IA Aplicada na Operação · Turma 01</h2>
           <p>Conversa aberta entre todos os alunos desta turma e quem responde por ela.</p>
         </div>
         <div class="vlz-msgs" id="vlz-msgs"></div>
@@ -339,7 +339,7 @@
              "Decidir sozinho o remanejamento entre centros de distribuição",
              "Autorizar o pagamento de frete acima do orçado"],
       certa: 1,
-      porque: "É repetitiva, de alto volume e reversível — dá para revisar sem custo real.",
+      porque: "É repetitiva, de alto volume e reversível, dá para revisar sem custo real.",
     },
     {
       prompt: "Por que o cronômetro de uma prova não pode viver apenas no navegador?",
@@ -357,7 +357,7 @@
              "Nenhum controle, se o modelo for grande o bastante",
              "Apenas revisão quando o usuário reclamar"],
       certa: 1,
-      porque: "Erro intermitente não se pega com conferência total — se pega com amostragem.",
+      porque: "Erro intermitente não se pega com conferência total, se pega com amostragem.",
     },
     {
       prompt: "O que caracteriza uma decisão “reversível” num processo logístico?",
@@ -366,7 +366,7 @@
              "Estar documentada em procedimento",
              "Poder ser desfeita sem custo relevante no mundo real"],
       certa: 3,
-      porque: "Se desfazer custa caro fisicamente, não é reversível — mesmo que o sistema permita.",
+      porque: "Se desfazer custa caro fisicamente, não é reversível, mesmo que o sistema permita.",
     },
   ];
 
@@ -414,7 +414,7 @@
             Enviar prova
           </button>
           <p class="vlz-min" style="margin-top:.6rem;text-align:center">
-            O tempo é conferido no servidor — fechar esta aba não pausa nada.
+            O tempo é conferido no servidor. Fechar esta aba não pausa nada.
           </p>
         </div>`;
 
@@ -461,7 +461,7 @@
             ${QUESTOES.map((q, i) => {
               const ok = finais["q" + i] === q.certa;
               return `<div class="vlz-gab-item ${ok ? "vlz-ok" : "vlz-erro"}">
-                        <strong>${i + 1}. ${ok ? "Correta" : "Incorreta"}</strong> —
+                        <strong>${i + 1}. ${ok ? "Correta" : "Incorreta"}</strong> ·
                         ${esc(q.opts[q.certa])}. <em>${esc(q.porque)}</em>
                       </div>`;
             }).join("")}
@@ -497,7 +497,7 @@
 
     // Eventos fictícios fixados em dias plausíveis do mês corrente.
     const eventos = {
-      [Math.min(10, totalDias)]: { titulo: "Aula ao vivo — Módulo 3", tipo: "LIVE" },
+      [Math.min(10, totalDias)]: { titulo: "Aula ao vivo · Módulo 3", tipo: "LIVE" },
       [Math.min(18, totalDias)]: { titulo: "Prova do Módulo 2 fecha", tipo: "PRAZO" },
       [Math.min(24, totalDias)]: { titulo: "Live de dúvidas com o professor", tipo: "LIVE" },
     };
@@ -510,7 +510,7 @@
       celulas += `
         ${ev
           ? `<button type="button" class="vlz-cal-dia vlz-cal-tem-evento ${hojeMarcado ? "vlz-cal-hoje" : ""}"
-                     data-dia="${d}" aria-label="${d} — ${esc(ev.titulo)}">
+                     data-dia="${d}" aria-label="${d} · ${esc(ev.titulo)}">
                <span>${d}</span><i class="vlz-cal-ponto"></i>
              </button>`
           : `<div class="vlz-cal-dia ${hojeMarcado ? "vlz-cal-hoje" : ""}"><span>${d}</span></div>`}`;
@@ -538,7 +538,7 @@
       el.addEventListener("click", () => {
         const ev = eventos[el.dataset.dia];
         detalhe.hidden = false;
-        detalhe.innerHTML = `<strong>${esc(String(el.dataset.dia))} de ${esc(nomeMes)}</strong> — ${esc(ev.titulo)}`;
+        detalhe.innerHTML = `<strong>${esc(String(el.dataset.dia))} de ${esc(nomeMes)}</strong> · ${esc(ev.titulo)}`;
       });
     });
     painel.querySelector("#vlz-ics").addEventListener("click", (e) => {
@@ -558,12 +558,12 @@
         <div class="vlz-perfil-card">
           <div class="vlz-perfil-nome">Estudante Demonstração</div>
           <div class="vlz-trilha">estudante@demonstracao.com</div>
-          <div class="vlz-perfil-linha"><span>Turma</span><strong>IA Aplicada na Operação — Turma 01</strong></div>
+          <div class="vlz-perfil-linha"><span>Turma</span><strong>IA Aplicada na Operação · Turma 01</strong></div>
           <div class="vlz-perfil-linha"><span>Aulas concluídas</span><strong>5 de 13</strong></div>
           <div class="vlz-perfil-linha"><span>Sequência de estudo</span><strong>4 dias 🔥</strong></div>
           <button class="vlz-btn" type="button" id="vlz-sair" style="margin-top:1rem">Sair</button>
           <p class="vlz-nota-demo" id="vlz-nota-sair" hidden>
-            Isso aqui é só uma demonstração — no app real isso encerraria sua sessão.
+            Isso aqui é só uma demonstração. No app real isso encerraria sua sessão.
           </p>
         </div>
       </div>`;
