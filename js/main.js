@@ -59,7 +59,7 @@
   /* ── revelação ao rolar ───────────────────────────────────────────── */
   const reveláveis = document.querySelectorAll(
     ".secao-titulo, .sobre-texto, .numeros, .linha-item, .projeto-cabeca, .projeto-resumo, " +
-    ".fatos, .demo, .cartao, .atento-texto, .demo-fone, .stack-bloco, .contato-lista");
+    ".fatos, .demo, .cartao, .ia-cartao, .atento-texto, .demo-fone, .stack-bloco, .contato-lista");
 
   if (!menos && "IntersectionObserver" in window) {
     reveláveis.forEach((el) => el.classList.add("revela"));
@@ -122,9 +122,11 @@
   // Observa a SECAO, nao o elemento da demo: no desktop o celular do Atento
   // fica bem abaixo do topo da secao, e observar so ele fazia a demo nao
   // montar para quem parava de rolar no comeco da secao.
+  aoAparecer("ia", window.BancadaIA);
   aoAparecer("escola-vlz", window.DemoEscola);
   aoAparecer("atento", window.DemoAtento);
   aoAparecer("homelab", window.DemoHomelab);
+  aoAparecer("laboratorio", window.Vitrine);
 
   /* ── ano do rodapé ────────────────────────────────────────────────── */
   const ano = document.getElementById("ano");

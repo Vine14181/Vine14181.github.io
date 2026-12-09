@@ -89,7 +89,7 @@
   function telaCurriculo(painel, ir) {
     painel.innerHTML = `
       <div class="vlz-env">
-        <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-dashboard>← Início</a>
+        <a class="vlz-volta" href="#demo-vlz" data-voltar-dashboard>← Início</a>
         <h1 class="vlz-h1">IA Aplicada na Operação</h1>
         <div class="vlz-progresso" style="margin-top:.6rem">
           <div class="vlz-progresso-barra"><span style="width:38%"></span></div>
@@ -125,7 +125,7 @@
         </div>
       </div>`;
 
-    painel.querySelector("[data-voltar-dashboard]").addEventListener("click", () => ir("dashboard"));
+    painel.querySelector("[data-voltar-dashboard]").addEventListener("click", (e) => { e.preventDefault(); ir("dashboard"); });
     painel.querySelector("[data-ir-provas]").addEventListener("click", (e) => { e.preventDefault(); ir("cursos", "prova"); });
     const aulaAtual = painel.querySelector("[data-ir-aula]");
     if (aulaAtual) aulaAtual.addEventListener("click", () => ir("cursos", "aula"));
@@ -140,7 +140,7 @@
   function telaAula(painel, ir) {
     painel.innerHTML = `
       <div class="vlz-env">
-        <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-curriculo>← IA Aplicada na Operação</a>
+        <a class="vlz-volta" href="#demo-vlz" data-voltar-curriculo>← IA Aplicada na Operação</a>
         <h1 class="vlz-h1">Onde a IA cabe num processo real</h1>
         <p class="vlz-trilha">Módulo 1: Fundamentos</p>
 
@@ -208,7 +208,7 @@
         </div>
       </div>`;
 
-    painel.querySelector("[data-voltar-curriculo]").addEventListener("click", () => ir("cursos"));
+    painel.querySelector("[data-voltar-curriculo]").addEventListener("click", (e) => { e.preventDefault(); ir("cursos"); });
 
     const done = painel.querySelector("#vlz-done");
     done.addEventListener("click", () => {
@@ -275,7 +275,7 @@
     painel.innerHTML = `
       <div class="vlz-chat">
         <div class="vlz-chat-topo">
-          <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-turma>← Minhas turmas</a>
+          <a class="vlz-volta" href="#demo-vlz" data-voltar-turma>← Minhas turmas</a>
           <h2>IA Aplicada na Operação · Turma 01</h2>
           <p>Conversa aberta entre todos os alunos desta turma e quem responde por ela.</p>
         </div>
@@ -288,7 +288,7 @@
         </form>
       </div>`;
 
-    painel.querySelector("[data-voltar-turma]").addEventListener("click", () => ir("turma"));
+    painel.querySelector("[data-voltar-turma]").addEventListener("click", (e) => { e.preventDefault(); ir("turma"); });
 
     const lista = painel.querySelector("#vlz-msgs");
     let resposta = 0;
@@ -388,7 +388,7 @@
     function pintaProva() {
       painel.innerHTML = `
         <div class="vlz-env">
-          <a class="vlz-volta" href="#demo-vlz" onclick="return false" data-voltar-curriculo>← IA Aplicada na Operação</a>
+          <a class="vlz-volta" href="#demo-vlz" data-voltar-curriculo>← IA Aplicada na Operação</a>
           <h1 class="vlz-h1">Prova do Módulo 2</h1>
           <p class="vlz-trilha">Tentativa 1 de 2, nota mínima de 60%</p>
 
@@ -420,7 +420,7 @@
           </p>
         </div>`;
 
-      painel.querySelector("[data-voltar-curriculo]").addEventListener("click", () => { clearInterval(timer); ir("cursos"); });
+      painel.querySelector("[data-voltar-curriculo]").addEventListener("click", (e) => { e.preventDefault(); clearInterval(timer); ir("cursos"); });
 
       painel.querySelectorAll('input[type="radio"]').forEach((r) => {
         r.addEventListener("change", () => {
@@ -560,7 +560,7 @@
         <h1 class="vlz-h1" style="margin-top:0">Perfil</h1>
         <div class="vlz-perfil-card">
           <div class="vlz-perfil-nome">Estudante Demonstração</div>
-          <div class="vlz-trilha">estudante@demonstracao.com</div>
+          <div class="vlz-trilha">estudante@example.com</div>
           <div class="vlz-perfil-linha"><span>Turma</span><strong>IA Aplicada na Operação · Turma 01</strong></div>
           <div class="vlz-perfil-linha"><span>Aulas concluídas</span><strong>5 de 13</strong></div>
           <div class="vlz-perfil-linha"><span>Sequência de estudo</span><strong>4 dias 🔥</strong></div>

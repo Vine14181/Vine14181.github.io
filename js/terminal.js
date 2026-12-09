@@ -25,6 +25,7 @@
     ajuda: "mostra esta lista",
     sobre: "quem sou eu, em quatro linhas",
     trajetoria: "por onde passei",
+    ia: "o que eu sei de IA, com o nível de cada tema",
     projetos: "lista todos os projetos da página",
     abrir: "abrir <número ou nome> leva até o projeto",
     contato: "e-mail, telefone e links",
@@ -96,6 +97,13 @@
       SOBRE.forEach((l) => linha(l));
     } else if (c === "trajetoria" || c === "trajetória" || (c === "cat" && /traj/.test(arg))) {
       TRAJETORIA.forEach((l) => linha(l));
+    } else if (c === "ia" || (c === "cat" && /ia/.test(arg))) {
+      // Lido dos cartões da seção, para o terminal nunca contar outra história.
+      document.querySelectorAll(".ia-cartao").forEach((card) => {
+        const t = card.querySelector("h3"), n = card.querySelector(".ia-nivel");
+        if (t && n) linha(`${t.textContent.padEnd(20)}${n.textContent.toLowerCase()}`);
+      });
+      linha('A bancada da seção 03 tem RAG, harness, MCP e LoRA para mexer. Digite "abrir ia".', "term-dica");
     } else if (c === "projetos" || (c === "ls" && /proj/.test(arg))) {
       const lista = projetos();
       lista.forEach((p, i) => linha(`${String(i + 1).padStart(2)}  ${p.nome.padEnd(24)}${p.resumo}`));
@@ -153,6 +161,11 @@
   function abrirProjeto(arg) {
     const lista = projetos();
     if (!arg) { linha("abrir o quê? Digite projetos para ver a lista.", "term-dica"); return; }
+    if (/^ia\b|^bancada/.test(normalizar(arg))) {
+      linha("Abrindo IA aplicada...", "term-ok");
+      setTimeout(() => { dialogo.close(); document.getElementById("ia").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 350);
+      return;
+    }
     const n = Number(arg);
     const alvo = Number.isInteger(n) && n >= 1 ? lista[n - 1]
       : lista.find((p) => normalizar(p.nome).includes(normalizar(arg)));
@@ -160,9 +173,9 @@
     linha(`Abrindo ${alvo.nome}...`, "term-ok");
     setTimeout(() => {
       dialogo.close();
-      const demo = alvo.el.querySelector("[data-demo]");
+      // Projeto do Laboratório: escolhe a aba certa da vitrine (o painel escondido não tem onde rolar).
+      if (alvo.el.matches(".vitrine-painel") && window.Vitrine && window.Vitrine.abrir(alvo.el.dataset.app)) return;
       alvo.el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      if (demo && alvo.el.matches(".lab-cartao")) setTimeout(() => demo.click(), 450);
     }, 350);
   }
 

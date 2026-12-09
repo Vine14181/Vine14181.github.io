@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Política de segurança de conteúdo. Mesmo que algum dia apareça uma brecha, o navegador
+     só roda script deste próprio site, não abre conexão com servidor nenhum (connect-src cai
+     no 'none') e só aceita moldura do player do YouTube sem cookies. 'unsafe-inline' vale só
+     para estilo, porque as demos desenham barras com style="width:..". -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Vinicius Gabriel Prates Vaz | Desenvolvedor de IA Aplicada e Automação de Processos</title>
-<meta name="description" content="Resolvo problemas de operação com automação e software. Veja a plataforma de ensino em Next.js e o copiloto de IA para TDAH funcionando na própria página.">
+<meta name="description" content="Resolvo problemas de operação com automação e software. Veja meus apps funcionando na própria página e o que eu sei de IA aplicada, de RAG e agentes a MCP e LLM local.">
 <meta name="author" content="Vinicius Gabriel Prates Vaz">
 <meta name="theme-color" content="#14213d" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0f16" media="(prefers-color-scheme: dark)">
@@ -26,6 +32,7 @@
      Uma folha externa de fonte bloqueia a execucao do JS ate resolver, e num
      navegador sem rede as demonstracoes desta pagina nunca chegariam a rodar. -->
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lab.css">
 
 <script type="application/ld+json">
 {
@@ -52,6 +59,7 @@
     <ul class="nav-links">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#ia">IA</a></li>
       <li><a href="#escola-vlz">Escola VLZ</a></li>
       <li><a href="#atento">Atento</a></li>
       <li><a href="#homelab">Homelab</a></li>
@@ -205,10 +213,104 @@
     </div>
   </section>
 
-  <!-- ══════════════════════ PROJETO 1 · ESCOLA VLZ ══════════════════════ -->
-  <section class="secao projeto" id="escola-vlz" aria-labelledby="t-vlz" data-projeto="Escola VLZ" data-resumo="plataforma de ensino em Next.js (demo)">
+  <!-- ══════════════════════════ IA APLICADA ══════════════════════════ -->
+  <section class="secao" id="ia" aria-labelledby="t-ia">
     <div class="env">
-      <p class="secao-eyebrow">03 · Projeto principal</p>
+      <p class="secao-eyebrow">03 · IA aplicada</p>
+      <h2 class="secao-titulo" id="t-ia">O que eu sei de IA e onde usei</h2>
+      <p class="ia-intro">
+        Estudo IA aplicada todos os dias e levo o que aprendo para os projetos. Em cada tema, indico se construí, se uso ou se só estudei, e onde isso aconteceu. Embaixo tem uma bancada para mexer nos conceitos.
+      </p>
+
+      <div class="ia-grade">
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>RAG</h3><span class="ia-nivel ia-n-construi">Construí</span></div>
+          <p class="ia-oque">Buscar o trecho certo nos seus documentos antes de o modelo responder, em vez de confiar na memória dele.</p>
+          <p class="ia-onde">Montei um assistente local e offline que consulta 298 notas minhas, copiadas só para
+            leitura. Oito ficaram de fora por terem possível segredo. Os assistentes do Na Ponta também
+            respondem com um resumo dos dados reais da pessoa.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>Harness de agentes</h3><span class="ia-nivel ia-n-construi">Construí</span></div>
+          <p class="ia-oque">O programa em volta do modelo: que ferramentas ele pode usar, o que precisa de autorização e o que é proibido.</p>
+          <p class="ia-onde">O Claude OR1 é um harness em volta do Claude Agent SDK, com política de permitir,
+            perguntar ou negar e 346 testes. Também travei o DeepSeek Harness num sandbox com lista de rede
+            e escrevi um plugin próprio para ele.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>MCP</h3><span class="ia-nivel ia-n-uso">Uso e audito</span></div>
+          <p class="ia-oque">Model Context Protocol: o padrão aberto para ligar ferramentas e dados a um agente, por mensagens JSON-RPC.</p>
+          <p class="ia-onde">Configuro servidores MCP no Claude Code, como o de automação de navegador que testou
+            este site, e confiro o que cada um acessa antes de ligar. No Claude OR1 desliguei o MCP de
+            propósito: menos portas para uma instrução maliciosa usar.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>Fine-tuning</h3><span class="ia-nivel ia-n-estudo">Estudei</span></div>
+          <p class="ia-oque">Ajustar o modelo com exemplos. O LoRA treina adaptadores pequenos e deixa os pesos originais congelados; o QLoRA faz isso com o modelo base em 4 bits.</p>
+          <p class="ia-onde">Planejei um QLoRA de um modelo de 3 a 4 bilhões de parâmetros, treinado só na minha
+            placa de vídeo, porque os exemplos teriam dados pessoais. Ainda não executei. E sei quando ele não
+            é a resposta: dado que muda vai para RAG, regra fixa vai para o código.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>LLM local</h3><span class="ia-nivel ia-n-construi">Rodo em casa</span></div>
+          <p class="ia-oque">Modelo rodando na própria máquina, sem depender de internet nem de servidor de fora.</p>
+          <p class="ia-onde">Ollama auditado (sem telemetria, nuvem desligada) com um Qwen 3.5 de 4B inteiro na
+            RTX 4050 e contexto de 16 mil tokens. Num teste, desligar o raciocínio onde ele não ajuda baixou a resposta de 2 min 17 s para 0,7 s. No servidor de casa, llama.cpp com troca de modelo.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>Prompt e contexto</h3><span class="ia-nivel ia-n-uso">Uso nos projetos</span></div>
+          <p class="ia-oque">Decidir o que o modelo recebe: instruções, exemplos, dados e o formato exato da saída.</p>
+          <p class="ia-onde">Os três assistentes do Na Ponta, o corretor do quiz (correto, parcial com porcentagem
+            ou incorreto) e os micropassos do Atento. Quando a saída vira ação, peço JSON e valido antes de
+            aplicar qualquer coisa.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>Segurança em IA</h3><span class="ia-nivel ia-n-uso">Aplico</span></div>
+          <p class="ia-oque">Tratar tudo o que o modelo lê como não confiável: injeção de prompt, vazamento de chave e ação sem permissão.</p>
+          <p class="ia-onde">Chave de API fica no servidor ou cifrada no aparelho com o Android Keystore, nunca na tela. No phone-harness, achei no
+            código que a telemetria "anônima" mandava o texto das tarefas para fora e desliguei antes de usar.
+            O Claude OR1 não abre a própria pasta, para nenhuma mensagem afrouxar as regras dele.</p>
+        </article>
+
+        <article class="ia-cartao">
+          <div class="ia-topo"><h3>Vários agentes</h3><span class="ia-nivel ia-n-uso">Uso no dia a dia</span></div>
+          <p class="ia-oque">Dividir o trabalho entre modelos diferentes, cada um no que faz melhor, com revisão cruzada.</p>
+          <p class="ia-onde">Trabalho com Claude Code, Codex e Gemini: um constrói, outro revisa o texto ou extrai
+            um dado simples, e eu confiro no código. Estudei o Orca, que roda vários agentes ao mesmo tempo em
+            cópias isoladas do projeto.</p>
+        </article>
+      </div>
+
+      <div class="bancada" id="bancada">
+        <div class="bancada-cabeca">
+          <h3 class="sub bancada-titulo">Bancada: mexa nos conceitos</h3>
+          <p class="bancada-sub">Tudo roda no seu navegador, sem modelo e sem internet. É para ver o mecanismo funcionando.</p>
+        </div>
+        <div class="bancada-abas" role="tablist" aria-label="Experimentos de IA">
+          <button type="button" role="tab" class="bancada-aba" id="ba-rag" aria-controls="bp-rag" aria-selected="true">RAG ao vivo</button>
+          <button type="button" role="tab" class="bancada-aba" id="ba-porteiro" aria-controls="bp-porteiro" aria-selected="false" tabindex="-1">O porteiro do harness</button>
+          <button type="button" role="tab" class="bancada-aba" id="ba-mcp" aria-controls="bp-mcp" aria-selected="false" tabindex="-1">MCP passo a passo</button>
+          <button type="button" role="tab" class="bancada-aba" id="ba-lora" aria-controls="bp-lora" aria-selected="false" tabindex="-1">LoRA na ponta do lápis</button>
+        </div>
+        <div class="bancada-painel" role="tabpanel" id="bp-rag" aria-labelledby="ba-rag"></div>
+        <div class="bancada-painel" role="tabpanel" id="bp-porteiro" aria-labelledby="ba-porteiro" hidden></div>
+        <div class="bancada-painel" role="tabpanel" id="bp-mcp" aria-labelledby="ba-mcp" hidden></div>
+        <div class="bancada-painel" role="tabpanel" id="bp-lora" aria-labelledby="ba-lora" hidden></div>
+        <noscript><p class="bancada-sub">A bancada precisa de JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ PROJETO 1 · ESCOLA VLZ ══════════════════════ -->
+  <section class="secao secao-alt projeto" id="escola-vlz" aria-labelledby="t-vlz" data-projeto="Escola VLZ" data-resumo="plataforma de ensino em Next.js (demo)">
+    <div class="env">
+      <p class="secao-eyebrow">04 · Projeto principal</p>
       <div class="projeto-cabeca">
         <div>
           <h2 class="secao-titulo" id="t-vlz">Escola VLZ</h2>
@@ -318,9 +420,9 @@
   </section>
 
   <!-- ══════════════════════ PROJETO 2 · ATENTO ══════════════════════ -->
-  <section class="secao secao-alt projeto" id="atento" aria-labelledby="t-atento" data-projeto="Atento" data-resumo="copiloto de IA para TDAH (demo)">
+  <section class="secao projeto" id="atento" aria-labelledby="t-atento" data-projeto="Atento" data-resumo="copiloto de IA para TDAH (demo)">
     <div class="env">
-      <p class="secao-eyebrow">04 · Segundo destaque</p>
+      <p class="secao-eyebrow">05 · Segundo destaque</p>
       <div class="projeto-cabeca">
         <div>
           <h2 class="secao-titulo" id="t-atento">Atento</h2>
@@ -373,9 +475,9 @@
   </section>
 
   <!-- ══════════════════════ PROJETO 3 · HOMELAB ══════════════════════ -->
-  <section class="secao projeto" id="homelab" aria-labelledby="t-homelab" data-projeto="Homelab" data-resumo="servidores domésticos (simulador)">
+  <section class="secao secao-alt projeto" id="homelab" aria-labelledby="t-homelab" data-projeto="Homelab" data-resumo="servidores domésticos (simulador)">
     <div class="env">
-      <p class="secao-eyebrow">05 · Infraestrutura</p>
+      <p class="secao-eyebrow">06 · Infraestrutura</p>
       <div class="projeto-cabeca">
         <div>
           <h2 class="secao-titulo" id="t-homelab">Servidores domésticos</h2>
@@ -472,156 +574,257 @@
   </section>
 
   <!-- ══════════════════════════ LABORATÓRIO ══════════════════════════ -->
-  <section class="secao secao-alt" id="laboratorio" aria-labelledby="t-lab">
+  <section class="secao" id="laboratorio" aria-labelledby="t-lab">
     <div class="env">
-      <p class="secao-eyebrow">06 · Laboratório</p>
+      <p class="secao-eyebrow">07 · Laboratório</p>
       <h2 class="secao-titulo" id="t-lab">Outros projetos, para experimentar</h2>
       <p class="lab-intro">
-        Web, celular, IA, automação e até um jogo. Cada cartão abre uma versão de bolso do projeto,
-        que roda aqui mesmo com dados de exemplo. Filtre pelo assunto que te interessa.
+        Seis apps que eu construí, cada um refeito aqui com o layout de verdade, a partir do próprio
+        código. Escolha um e mexa à vontade: os dados são de exemplo e nada sai do seu navegador.
       </p>
 
-      <div class="lab-filtros" role="group" aria-label="Filtrar projetos por assunto">
-        <button type="button" class="lab-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button type="button" class="lab-filtro" data-filtro="ia" aria-pressed="false">IA</button>
-        <button type="button" class="lab-filtro" data-filtro="web" aria-pressed="false">Web</button>
-        <button type="button" class="lab-filtro" data-filtro="mobile" aria-pressed="false">Celular</button>
-        <button type="button" class="lab-filtro" data-filtro="automacao" aria-pressed="false">Automação</button>
-        <button type="button" class="lab-filtro" data-filtro="jogos" aria-pressed="false">Jogos</button>
-        <span class="lab-contagem" id="lab-contagem" aria-live="polite"></span>
-      </div>
-
-      <div class="lab-grade" id="lab-grade">
-        <article class="cartao lab-cartao" data-projeto="iRun" data-resumo="ganhos de motorista de aplicativo" data-tags="web">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🚗</span><span class="lab-estado lab-no-ar">no ar</span></div>
-          <h3>iRun</h3>
-          <p class="cartao-sub">Comparador de ganhos para motorista de aplicativo</p>
-          <p>Compara Uber, 99 e InDriver por R$/km e R$/h, lê o recibo colado e calcula o lucro depois
-             do combustível. Uma função agendada junta estatísticas anônimas por cidade, para o motorista
-             se comparar com a média local.</p>
-          <ul class="tags tags-mini" role="list"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Recharts</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="irun" hidden>Experimentar</button>
-            <a class="botao" href="https://irun-718c7.web.app" target="_blank" rel="noopener">Abrir o site</a>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Na Ponta" data-resumo="finanças pessoais, desktop e Android" data-tags="mobile ia">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">💰</span><span class="lab-estado">código aberto</span></div>
-          <h3>Na Ponta</h3>
-          <p class="cartao-sub">Controle financeiro pessoal no computador e no celular</p>
-          <p>Aplicação desktop em Python com sincronização no Google Sheets e importação por Open Finance.
-             O cofre local é criptografado e os segredos aparecem mascarados no log. A versão Android, em
-             teste interno na Play Store, funciona sem planilha e guarda as chaves no Android Keystore.</p>
-          <ul class="tags tags-mini" role="list"><li>Python 3.11</li><li>Open Finance</li><li>Fernet + DPAPI</li><li>Android (Java)</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="naponta" hidden>Experimentar</button>
-            <a class="botao" href="https://github.com/Vine14181/na-ponta-financeiro" target="_blank" rel="noopener">Ver o código</a>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Treino" data-resumo="progressão de carga na academia" data-tags="mobile">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🏋️</span><span class="lab-estado">app Android</span></div>
-          <h3>Treino</h3>
-          <p class="cartao-sub">Acompanhamento de treino com progressão de carga</p>
-          <p>Registra a carga de cada série, compara com a última execução, avisa quando um exercício
-             estagna e mede a consistência da semana. Sincroniza com o Google Sheets.</p>
-          <ul class="tags tags-mini" role="list"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Google Sheets</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="treino" hidden>Experimentar</button>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Cont" data-resumo="desafio de saúde entre amigos" data-tags="mobile ia">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🥗</span><span class="lab-estado">app Android</span></div>
-          <h3>Cont</h3>
-          <p class="cartao-sub">Desafio de saúde entre quatro amigos</p>
-          <p>Dieta por foto (a IA estima calorias e macros), treino de pelo menos 40 minutos com
-             cronômetro que liga sozinho pelo GPS da academia, e meta de água. Tudo fica registrado com
-             dia, hora e foto, para ninguém trapacear no desafio.</p>
-          <ul class="tags tags-mini" role="list"><li>React Native</li><li>Expo</li><li>Gemini</li><li>GPS</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="cont" hidden>Experimentar</button>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Claude OR1" data-resumo="Claude Code pelo WhatsApp" data-tags="ia automacao">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📲</span><span class="lab-estado">uso pessoal</span></div>
-          <h3>Claude OR1</h3>
-          <p class="cartao-sub">O Claude Code comandado por um grupo de WhatsApp</p>
-          <p>Um vigia sem IA lê só um grupo e chama o Claude quando chega uma mensagem que começa com
-             "Claude:". A política de segurança fica no código: rotina roda num sandbox, ação arriscada
-             pede autorização e segredo é negado. Tem 346 testes automatizados.</p>
-          <ul class="tags tags-mini" role="list"><li>Node.js</li><li>Claude Agent SDK</li><li>Playwright</li><li>Sandbox</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="or1" hidden>Experimentar</button>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="A Luz de Gatolândia" data-resumo="jogo 2D com IA local" data-tags="jogos ia"
-                 data-aviso="Minijogo de bolso inspirado na mecânica principal. O jogo de verdade tem 5 capítulos.">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🐈‍⬛</span><span class="lab-estado">versão 1.0</span></div>
-          <h3>A Luz de Gatolândia</h3>
-          <p class="cartao-sub">Jogo 2D em pixel art com IA local</p>
-          <p>Aventura em Godot 4 em que a luz e a cor voltam ao mundo conforme o jogador avança. Um gato
-             companheiro conversa por uma IA local, com um filtro que corta frases de robô e uma trava no
-             código que impede a IA de apagar pistas obrigatórias. Cinco capítulos e 123 verificações
-             automáticas passando.</p>
-          <ul class="tags tags-mini" role="list"><li>Godot 4</li><li>GDScript</li><li>Python</li><li>Ollama</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="gato" hidden>Jogar a versão de bolso</button>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Estudo das Escrituras" data-resumo="quiz com IA para estudo em grupo" data-tags="web ia">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📖</span><span class="lab-estado">código aberto</span></div>
-          <h3>Estudo das Escrituras</h3>
-          <p class="cartao-sub">Quiz com IA para estudar em grupo</p>
-          <p>A IA cria perguntas simples sem repetir as últimas e corrige a resposta, digitada ou falada,
-             como certa, parcial ou incorreta. Se o Gemini falhar, a Groq assume automaticamente.
-             HTML, CSS e JavaScript puro.</p>
-          <ul class="tags tags-mini" role="list"><li>JavaScript</li><li>Gemini</li><li>Groq</li><li>Web Speech API</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="escrituras" hidden>Experimentar</button>
-            <a class="botao" href="https://github.com/Vine14181/estudo-escrituras-sud" target="_blank" rel="noopener">Ver o código</a>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="88 Iguatu" data-resumo="app cívico municipal" data-tags="mobile"
-                 data-aviso="Simulação do fluxo do protótipo, com um mapa ilustrativo. Nada é enviado.">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📍</span><span class="lab-estado">protótipo</span></div>
-          <h3>88 Iguatu</h3>
-          <p class="cartao-sub">Protótipo de aplicativo cívico municipal</p>
-          <p>Abertura de chamado pelo cidadão (buraco na via, coleta de lixo) com mapa, geolocalização
-             e confirmação de protocolo. Protótipo pessoal, sem vínculo com a prefeitura de Iguatu.</p>
-          <ul class="tags tags-mini" role="list"><li>Capacitor</li><li>Android</li><li>Leaflet</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="iguatu" hidden>Experimentar</button>
-          </div>
-        </article>
-
-        <article class="cartao lab-cartao" data-projeto="Triagem de vagas" data-resumo="n8n com IA local de 3B" data-tags="automacao ia">
-          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🔎</span><span class="lab-estado">protótipo</span></div>
-          <h3>Triagem de vagas</h3>
-          <p class="cartao-sub">Fluxo no n8n com um modelo local de 3B</p>
-          <p>Lê uma lista de vagas, aplica regras fixas escritas no código, pede a um modelo local uma
-             nota de 0 a 10 e gera um relatório. A lição mais útil: regra determinística fica no código,
-             fora do prompt. Nenhuma candidatura é enviada sozinha.</p>
-          <ul class="tags tags-mini" role="list"><li>n8n</li><li>Ollama</li><li>Qwen 2.5</li><li>Node.js</li></ul>
-          <div class="lab-acoes">
-            <button type="button" class="botao botao-forte" data-demo="n8n" hidden>Experimentar</button>
-          </div>
-        </article>
-      </div>
-
-      <dialog class="caixa lab-caixa" id="lab-caixa" aria-labelledby="lab-caixa-titulo">
-        <div class="caixa-topo">
-          <h2 id="lab-caixa-titulo">Projeto</h2>
-          <button type="button" class="caixa-fechar" aria-label="Fechar">✕</button>
+      <div class="vitrine" id="vitrine">
+        <div class="vitrine-abas" role="tablist" aria-label="Projetos do laboratório">
+          <button type="button" role="tab" class="vitrine-aba" id="va-naponta" aria-controls="vp-naponta" aria-selected="true" data-app="naponta">
+            <span class="vitrine-emoji" aria-hidden="true">💰</span><span class="vitrine-nome">Na Ponta</span><span class="vitrine-tipo">Android</span>
+          </button>
+          <button type="button" role="tab" class="vitrine-aba" id="va-irun" aria-controls="vp-irun" aria-selected="false" tabindex="-1" data-app="irun">
+            <span class="vitrine-emoji" aria-hidden="true">🚗</span><span class="vitrine-nome">iRun</span><span class="vitrine-tipo">Web</span>
+          </button>
+          <button type="button" role="tab" class="vitrine-aba" id="va-treino" aria-controls="vp-treino" aria-selected="false" tabindex="-1" data-app="treino">
+            <span class="vitrine-emoji" aria-hidden="true">🏋️</span><span class="vitrine-nome">Treino</span><span class="vitrine-tipo">Android</span>
+          </button>
+          <button type="button" role="tab" class="vitrine-aba" id="va-cont" aria-controls="vp-cont" aria-selected="false" tabindex="-1" data-app="cont">
+            <span class="vitrine-emoji" aria-hidden="true">🥗</span><span class="vitrine-nome">Cont</span><span class="vitrine-tipo">Android</span>
+          </button>
+          <button type="button" role="tab" class="vitrine-aba" id="va-or1" aria-controls="vp-or1" aria-selected="false" tabindex="-1" data-app="or1">
+            <span class="vitrine-emoji" aria-hidden="true">📲</span><span class="vitrine-nome">Claude OR1</span><span class="vitrine-tipo">Automação</span>
+          </button>
+          <button type="button" role="tab" class="vitrine-aba" id="va-escrituras" aria-controls="vp-escrituras" aria-selected="false" tabindex="-1" data-app="escrituras">
+            <span class="vitrine-emoji" aria-hidden="true">📖</span><span class="vitrine-nome">Escrituras</span><span class="vitrine-tipo">Web</span>
+          </button>
         </div>
-        <p class="lab-caixa-aviso"></p>
-        <div class="lab-caixa-corpo"></div>
-      </dialog>
+
+        <!-- Na Ponta -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-naponta" aria-labelledby="va-naponta" data-app="naponta"
+                 data-projeto="Na Ponta" data-resumo="finanças pessoais (app Android)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">Na Ponta</h3>
+              <p class="vitrine-linha">Controle financeiro pessoal no celular e no computador</p>
+              <p>
+                Começou como uma aplicação desktop em Python, ligada a uma planilha do Google e com importação dos extratos dos bancos por Open Finance. A versão Android funciona sozinha, sem planilha: os lançamentos ficam no
+                celular e as chaves de IA ficam presas ao Android Keystore, com AES-256-GCM. A interface
+                nunca lê uma chave de volta.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Painel do mês.</strong> A conta de receitas menos despesas, as categorias e os últimos seis meses.</li>
+                <li><strong>Botão +.</strong> Lance uma despesa e veja o painel recalcular na hora.</li>
+                <li><strong>Transações.</strong> Busque e toque num lançamento pendente para marcar como pago.</li>
+                <li><strong>Assistentes.</strong> Peça o diagnóstico do mês ou ensine uma regra ao Técnico.</li>
+              </ul>
+              <p class="projeto-nota">
+                A demonstração reproduz a interface do app a partir do código dele, com as cores, as fontes e os ícones originais. Os números são inventados.
+              </p>
+              <ul class="tags" role="list">
+                <li>Android (Java)</li><li>WebView</li><li>Python 3.11</li><li>Open Finance</li>
+                <li>Fernet + DPAPI</li><li>Android Keystore</li>
+              </ul>
+              <div class="projeto-acoes">
+                <a class="botao" href="https://github.com/Vine14181/na-ponta-financeiro" target="_blank" rel="noopener">Ver o código</a>
+              </div>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="naponta"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone">
+                <strong>Experimente.</strong> Toque nas abas de baixo, no olho (esconde os valores) e no botão +.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- iRun -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-irun" aria-labelledby="va-irun" data-app="irun" hidden
+                 data-projeto="iRun" data-resumo="ganhos de motorista de aplicativo (web)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">iRun</h3>
+              <p class="vitrine-linha">Comparador de ganhos para motorista de aplicativo</p>
+              <p>
+                O motorista registra as corridas de Uber, 99 e InDriver e o iRun mostra quanto cada app paga
+                por quilômetro e por hora, e quanto sobra depois do combustível. Uma função agendada junta estatísticas agregadas por cidade, para cada um se comparar com a média local.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Registrar.</strong> Cole o recibo de exemplo e toque em Extrair dados. É o mesmo leitor de recibo do app.</li>
+                <li><strong>Painel.</strong> A corrida salva entra no total, no gráfico e no ranking por R$/km.</li>
+                <li><strong>Corridas.</strong> Filtre por app e compare o R$/km com o R$/h de cada corrida.</li>
+              </ul>
+              <p class="projeto-nota">
+                Os cálculos e o leitor de recibo foram portados do código do app (<code>calc.ts</code> e
+                <code>parseReceipt.ts</code>). O tema muda junto com o claro e o escuro deste site, como o app faz com o do celular.
+              </p>
+              <ul class="tags" role="list">
+                <li>React 19</li><li>TypeScript</li><li>Tailwind 4</li><li>Firebase</li>
+                <li>Cloud Functions</li><li>Recharts</li><li>PWA</li>
+              </ul>
+              <div class="projeto-acoes">
+                <a class="botao" href="https://irun-718c7.web.app" target="_blank" rel="noopener">Abrir o site</a>
+              </div>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="irun"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone">
+                <strong>Experimente.</strong> Vá em ➕ Registrar e cole o recibo de exemplo.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Treino -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-treino" aria-labelledby="va-treino" data-app="treino" hidden
+                 data-projeto="Treino" data-resumo="progressão de carga na academia (app Android)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">Treino</h3>
+              <p class="vitrine-linha">Acompanhamento de treino com progressão de carga</p>
+              <p>
+                Feito para usar na academia. Cada exercício mostra a carga da última vez, um vídeo de
+                execução e uma dica de postura. O app avisa quando a carga parou de subir por três treinos
+                seguidos e acompanha a consistência da semana. Tem perfis separados para treinar em dupla e
+                sincroniza com o Google Sheets.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Treino B.</strong> Abra e toque em Iniciar: o cronômetro do treino começa.</li>
+                <li><strong>Pulley Fechado.</strong> Registre uma carga maior que a da última vez.</li>
+                <li><strong>Progresso.</strong> Finalize e veja o aviso de estagnação sumir do gráfico.</li>
+              </ul>
+              <p class="projeto-nota">
+                A regra de estagnação é a do código do app (<code>analytics.ts</code>): mesma carga, ou
+                menor, nas últimas três execuções.
+              </p>
+              <ul class="tags" role="list">
+                <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Google Sheets</li>
+              </ul>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="treino"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone">
+                <strong>Experimente.</strong> Treino ▸ Treino B ▸ Iniciar ▸ Pulley Fechado.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Cont -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-cont" aria-labelledby="va-cont" data-app="cont" hidden
+                 data-projeto="Cont" data-resumo="desafio de saúde entre amigos (app Android)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">Cont</h3>
+              <p class="vitrine-linha">Desafio de saúde entre quatro amigos</p>
+              <p>
+                Três frentes por dia: dieta, treino e água. A refeição entra por foto e o Gemini estima as
+                calorias e os macros. O cronômetro do treino liga sozinho quando o GPS confirma a chegada na
+                academia. Cada frente fechada vale um ponto e estourar a dieta tira um. Tudo fica registrado com dia, hora e foto, para o grupo conferir.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Refeições.</strong> Fotografe um prato de exemplo e veja a análise da IA.</li>
+                <li><strong>Treino.</strong> Simule a chegada na academia: o cronômetro começa sozinho.</li>
+                <li><strong>Água.</strong> Registre copos e garrafas até bater a meta do dia.</li>
+              </ul>
+              <p class="projeto-nota">
+                Os nomes do grupo são fictícios. A análise da foto é simulada e o relógio anda acelerado:
+                um segundo aqui vale um minuto.
+              </p>
+              <ul class="tags" role="list">
+                <li>React Native</li><li>Expo</li><li>Gemini</li><li>GPS com geofence</li><li>SQLite</li><li>SecureStore</li>
+              </ul>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="cont"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone">
+                <strong>Experimente.</strong> Coma demais de propósito e veja o que acontece.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Claude OR1 -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-or1" aria-labelledby="va-or1" data-app="or1" hidden
+                 data-projeto="Claude OR1" data-resumo="o Claude Code pelo WhatsApp (automação)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">Claude OR1</h3>
+              <p class="vitrine-linha">O Claude Code comandado por um grupo de WhatsApp</p>
+              <p>
+                Um vigia sem IA lê só um grupo e chama o Claude Code quando a mensagem começa com
+                <code>Claude:</code>. As regras de segurança ficam no código do robô, que o modelo não pode editar:
+                ação arriscada pede autorização com um código de uso único, arquivo de segredo é negado e o
+                robô não abre porta de rede. São 346 testes automatizados.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Ajuda.</strong> Toque nas sugestões ou escreva começando com <code>Claude:</code>.</li>
+                <li><strong>Instalar um pacote.</strong> O robô pede autorização antes, com um código.</li>
+                <li><strong>Pedir o <code>.env</code>.</strong> A política bloqueia, mesmo que o pedido venha de você.</li>
+              </ul>
+              <p class="projeto-nota">
+                As mensagens são as do código do robô (<code>mensagens.mjs</code>). No grupo, as respostas
+                saem da sua própria conta, por isso tudo aparece do lado direito: o que começa com
+                <strong>Resposta:</strong> é o robô.
+              </p>
+              <ul class="tags" role="list">
+                <li>Node.js</li><li>Claude Agent SDK</li><li>Playwright</li><li>Sandbox</li><li>node --test</li>
+              </ul>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="or1"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone">
+                <strong>Experimente.</strong> Mande uma mensagem sem o <code>Claude:</code> e veja o vigia ignorar.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Estudo das Escrituras -->
+        <article class="vitrine-painel" role="tabpanel" id="vp-escrituras" aria-labelledby="va-escrituras" data-app="escrituras" hidden
+                 data-projeto="Estudo das Escrituras" data-resumo="quiz com IA para estudo em grupo (web)">
+          <div class="vitrine-grade">
+            <div class="vitrine-texto">
+              <h3 class="vitrine-titulo">Estudo das Escrituras</h3>
+              <p class="vitrine-linha">Quiz com IA para estudar em grupo</p>
+              <p>
+                A IA cria perguntas simples sem repetir as últimas e corrige a resposta, digitada ou falada,
+                como correta, parcialmente correta ou incorreta. Se o Gemini falhar, o app passa sozinho para a Groq. Cada pessoa usa a própria chave de API, guardada no navegador dela e enviada só ao provedor oficial.
+              </p>
+              <ul class="lista-check" role="list">
+                <li><strong>Gerar pergunta.</strong> Responda digitando e toque em Analisar resposta.</li>
+                <li><strong>Responder por voz.</strong> Aqui a fala é simulada; no app real usa a Web Speech API.</li>
+                <li><strong>Terceira pergunta.</strong> O Gemini "cai" e a Groq assume a correção.</li>
+              </ul>
+              <p class="projeto-nota">
+                O formato da correção é o do prompt do app. Aqui as perguntas e as correções vêm prontas no código, para rodar sem chave e sem internet.
+              </p>
+              <ul class="tags" role="list">
+                <li>JavaScript</li><li>Gemini</li><li>Groq</li><li>Web Speech API</li>
+              </ul>
+              <div class="projeto-acoes">
+                <a class="botao" href="https://github.com/Vine14181/estudo-escrituras-sud" target="_blank" rel="noopener">Ver o código</a>
+              </div>
+            </div>
+            <figure class="demo-fone vitrine-demo">
+              <div class="fone fone-lab"><div class="fone-vinco" aria-hidden="true"></div><div class="fone-tela" data-tela="escrituras"></div></div>
+              <figcaption class="demo-aviso demo-aviso-fone" id="es-bastidores">
+                <strong>Bastidores.</strong> Quem corrigiu aparece aqui.
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <p class="lab-tambem">
+        Também fiz o <strong>88 Iguatu</strong>, protótipo de aplicativo cívico com Capacitor e Leaflet
+        (abertura de chamado pelo mapa). Ele fica sem demonstração porque o código não está publicado.
+      </p>
 
       <h3 class="sub">Ferramentas e prática</h3>
       <div class="stack-grade">
@@ -635,8 +838,8 @@
         <div class="stack-bloco">
           <h4>Construo com</h4>
           <ul class="tags" role="list">
-            <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>React</li><li>Next.js</li>
-            <li>Prisma</li><li>PostgreSQL</li><li>Firebase</li><li>Tailwind</li><li>Git</li>
+            <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>React</li><li>React Native</li>
+            <li>Next.js</li><li>Prisma</li><li>PostgreSQL</li><li>Firebase</li><li>Tailwind</li><li>Git</li>
           </ul>
         </div>
         <div class="stack-bloco">
@@ -644,8 +847,7 @@
           <p class="stack-nota">Prática pessoal em projetos próprios e no servidor de casa, ainda sem experiência corporativa.</p>
           <ul class="tags" role="list">
             <li>Linux</li><li>Shell / Bash</li><li>Tailscale (VPN)</li><li>Samba / NAS</li>
-            <li>Kotlin / Android</li><li>Ollama / llama.cpp</li><li>Hardening e auditoria</li>
-            <li>n8n</li><li>Docker</li><li>Agentes de IA</li><li>LangGraph</li>
+            <li>Android (Kotlin e Java)</li><li>Docker</li><li>n8n</li><li>Hardening e auditoria</li>
           </ul>
         </div>
       </div>
@@ -653,9 +855,9 @@
   </section>
 
   <!-- ══════════════════════════════ CONTATO ══════════════════════════════ -->
-  <section class="secao" id="contato" aria-labelledby="t-contato">
+  <section class="secao secao-alt" id="contato" aria-labelledby="t-contato">
     <div class="env env-estreito">
-      <p class="secao-eyebrow">07 · Contato</p>
+      <p class="secao-eyebrow">08 · Contato</p>
       <h2 class="secao-titulo" id="t-contato">Vamos conversar</h2>
       <p class="contato-texto">
         Estou aberto a vagas de desenvolvimento, automação de processos e sistemas para operação.
@@ -684,8 +886,14 @@
 <script src="js/demo-escola.js" defer></script>
 <script src="js/demo-atento.js" defer></script>
 <script src="js/demo-homelab.js" defer></script>
-<script src="js/demos-lab.js" defer></script>
+<script src="js/lab/naponta.js" defer></script>
+<script src="js/lab/irun.js" defer></script>
+<script src="js/lab/treino.js" defer></script>
+<script src="js/lab/cont.js" defer></script>
+<script src="js/lab/or1.js" defer></script>
+<script src="js/lab/escrituras.js" defer></script>
 <script src="js/laboratorio.js" defer></script>
+<script src="js/ia.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
