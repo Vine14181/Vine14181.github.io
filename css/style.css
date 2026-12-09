@@ -1,12 +1,15 @@
 /* =========================================================================
-   Vinicius Gabriel Prates Vaz · site currículo
+   Site currículo de Vinicius Gabriel Prates Vaz
    HTML/CSS/JS puro. Sem framework, sem build.
 
    Sumário
-   00 reset e tokens · 01 base e tipografia · 02 navegação · 03 hero
-   04 seções · 05 números · 06 linha do tempo · 07 projetos e cartões
-   08 demo Escola VLZ · 09 demo Atento · 10 contato e rodapé
-   11 responsivo · 12 movimento reduzido e impressão
+   00 reset e tokens          07 projetos e cartões
+   01 base e tipografia       08 demo Escola VLZ
+   02 navegação               09 demo Atento
+   03 hero                    10 contato e rodapé
+   04 seções                  11 responsivo
+   05 números                 12 movimento reduzido e impressão
+   06 linha do tempo
    ========================================================================= */
 
 /* ── 00 reset e tokens ─────────────────────────────────────────────────── */
@@ -512,12 +515,10 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 }
 .atento h1, .atento h2, .atento h3 { font-family: var(--fonte); font-weight: 600; letter-spacing: -.01em; }
 
-/* cabeçalho: marca + selo VIP + motor */
+/* cabeçalho: marca e subtítulo, como a conta comum vê */
 .at-topo { padding: 1.5rem 1.1rem .6rem; flex: none; }
 .at-marca { display: flex; align-items: center; gap: .4rem; font-weight: 700; font-size: 1.05rem; }
 .at-raio { color: var(--a-primary); }
-.at-vip { font-size: .68rem; font-weight: 700; color: var(--a-gold); border: 1px solid rgb(242 179 61 / .4);
-          padding: .05rem .4rem; border-radius: 999px; margin-left: .15rem; }
 .at-motor { font-size: .72rem; color: var(--a-dim); margin-top: .15rem; }
 
 .at-corpo { flex: 1; overflow-y: auto; padding: .3rem 1.1rem 1rem; min-height: 0; }
@@ -535,7 +536,7 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 .at-entrada-enviar { background: var(--a-primary); color: #041318; }
 .at-entrada-enviar:hover { color: #041318; opacity: .9; }
 
-/* navegação inferior · 5 destinos reais, com o centro em destaque */
+/* navegação inferior com os 5 destinos reais e o centro em destaque */
 .at-nav { flex: none; display: flex; align-items: center; border-top: 1px solid var(--a-border);
           background: rgb(6 10 14 / .92); backdrop-filter: blur(8px); padding: .4rem .3rem .75rem; }
 .at-nav button { flex: 1; background: none; border: 0; color: var(--a-dim); font: inherit;
@@ -548,7 +549,7 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
                       background: rgb(34 211 238 / .14); font-size: 1.15rem !important; }
 .at-nav-centro[aria-current="true"] span { background: var(--a-primary); color: #041318; }
 
-/* tela inicial · Brain Dump */
+/* tela inicial (Brain Dump) */
 .at-titulo-grande { font-size: 1.5rem; text-align: center; line-height: 1.2; margin-top: 1rem; }
 .at-sub { text-align: center; font-size: .82rem; color: var(--a-muted); margin-top: .4rem; }
 .at-mic-area { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: 1.6rem 0; }
@@ -591,9 +592,10 @@ a:hover { color: var(--acento-2); text-decoration-color: currentColor; }
 /* perfil */
 .at-perfil-card { padding: 1.1rem; background: rgb(120 190 220 / .05); border: 1px solid var(--a-border);
                   border-radius: 14px; margin-top: .8rem; }
-.at-perfil-plano { font-size: .8rem; font-weight: 700; color: var(--a-gold); margin-bottom: .6rem; }
 .at-perfil-linha { display: flex; justify-content: space-between; gap: 1rem; font-size: .84rem;
                    padding: .5rem 0; border-top: 1px solid var(--a-border); }
+/* a primeira linha encosta no topo do cartão; sem borda ali, o divisor fica só entre as linhas */
+.at-perfil-linha:first-child { border-top: 0; padding-top: 0; }
 .at-perfil-linha span { color: var(--a-muted); }
 .at-nota-demo { margin-top: .6rem; font-size: .74rem; color: var(--a-muted); font-style: italic; }
 
@@ -696,7 +698,7 @@ button.at-t-corpo { cursor: pointer; }
   .demo-fone { position: static; }
 
   /* Antes o menu simplesmente sumia no celular e a barra do topo ficava vazia.
-     Agora ele vira uma fila rolavel. A pagina tem 6 secoes e pular entre elas
+     Agora ele vira uma fila rolavel. A pagina tem 7 secoes e pular entre elas
      no telefone e justamente onde mais importa. */
   .nav { gap: .8rem; }
   .nav-links { gap: 1rem; overflow-x: auto; scrollbar-width: none;

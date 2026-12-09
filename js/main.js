@@ -1,5 +1,6 @@
 /* =========================================================================
-   main.js · tema, navegação, revelações e arranque das demonstrações.
+   main.js cuida do tema, da navegação, das revelações e do arranque das
+   demonstrações.
    ========================================================================= */
 (function () {
   "use strict";

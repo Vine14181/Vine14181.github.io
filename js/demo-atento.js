@@ -1,8 +1,8 @@
 /* =========================================================================
-   Demo Atento · espelha a tela real do app: cabeçalho com o motor de IA,
-   Brain Dump com botão de gravar, os quatro atalhos rápidos, o Disjuntor em
-   destaque, a barra "Fale com a IA…" e os 5 ícones de navegação (Diário,
-   Tarefas, Início, Hábitos, Perfil).
+   Demo do Atento. Espelha a tela real do app como uma conta comum vê (a que
+   usa o Google Gemini): cabeçalho, Brain Dump com botão de gravar, os quatro
+   atalhos rápidos, o Disjuntor em destaque, a barra "Fale com a IA…" e os 5
+   ícones de navegação (Diário, Tarefas, Início, Hábitos e Perfil).
 
    Sem cadastro, sem rede, sem Firebase. No app real a fala e o texto livre
    vão para o Gemini por uma função serverless; aqui a interpretação é
@@ -40,7 +40,7 @@
   let pensando = false;
   let bannerSemana = false; // liga um resumo leve quando vem de "Organizar semana"
 
-  /* ── micro-passos gravados (Descomplicador) ──────────────────────── */
+  /* ── micropassos gravados (Descomplicador) ───────────────────────── */
   const RECEITAS = [
     { chave: /e-?mail|responder|mensagem|whats/i, passos: [
       "Abra o e-mail e leia só a primeira linha da pergunta.",
@@ -76,7 +76,7 @@
   ];
   const receita = (txt) => (RECEITAS.find((r) => r.chave.test(txt)) || { passos: GENERICO }).passos;
 
-  // Frases "ouvidas" pelo mic, giram a cada toque, para não repetir sempre a mesma.
+  // Frases "ouvidas" pelo microfone. Elas se alternam a cada toque para não repetir sempre a mesma.
   const FALAS = [
     "preciso responder o cliente sobre o pedido atrasado",
     "lembrar de pagar o boleto do cartão amanhã",
@@ -114,8 +114,8 @@
     raiz.innerHTML = `
       ${disjuntor ? pintaDisjuntor(pendentes) : ""}
       <div class="at-topo">
-        <div class="at-marca"><span class="at-raio">⚡</span> Atento <span class="at-vip">✨ VIP</span></div>
-        <p class="at-motor">Motor Opus 5 · raciocínio máximo</p>
+        <div class="at-marca"><span class="at-raio">⚡</span> Atento</div>
+        <p class="at-motor">Seu copiloto de IA para TDAH</p>
       </div>
       <div class="at-corpo">${corpo}</div>
       ${aba !== "inicio" || quebrando ? "" : pintaEntrada()}
@@ -191,7 +191,7 @@
                  <div class="at-t-meta"><span class="at-chip at-chip-tempo">${t.min} min</span></div>
                </div>`
             : `<button type="button" class="at-t-corpo" data-abrir="${t.id}"
-                       aria-label="Quebrar em micro-passos: ${esc(t.txt)}">
+                       aria-label="Quebrar em micropassos: ${esc(t.txt)}">
                  <div class="at-t-txt">${esc(t.txt)}</div>
                  <div class="at-t-meta">
                    ${t.prio === "alta" ? `<span class="at-chip at-chip-alta">prioridade alta</span>` : ""}
@@ -209,7 +209,7 @@
       <div class="at-tarefa" style="cursor:default">
         <div><div class="at-t-txt">${esc(quebrando.txt)}</div></div>
       </div>
-      ${carregando ? `<div class="at-carregando"><span class="at-spin"></span> quebrando em micro-passos…</div>` : ""}
+      ${carregando ? `<div class="at-carregando"><span class="at-spin"></span> quebrando em micropassos…</div>` : ""}
       ${!carregando && passos.length ? `
         <div class="at-passos">
           ${passos.map((p, i) => `
@@ -255,7 +255,7 @@
     const maiorStreak = Math.max(...habitos.map((h) => h.streak), 0);
     return `
       <div class="at-perfil-card">
-        <div class="at-perfil-plano">✨ VIP · Motor Opus 5</div>
+        <div class="at-perfil-linha"><span>Motor de IA</span><strong>Google Gemini</strong></div>
         <div class="at-perfil-linha"><span>Tarefas concluídas</span><strong>${concluidas}</strong></div>
         <div class="at-perfil-linha"><span>Maior sequência de hábito</span><strong>${maiorStreak} dias 🔥</strong></div>
         <div class="at-perfil-linha"><span>Tema</span><strong>Escuro</strong></div>
