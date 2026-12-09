@@ -55,9 +55,10 @@
       <li><a href="#escola-vlz">Escola VLZ</a></li>
       <li><a href="#atento">Atento</a></li>
       <li><a href="#homelab">Homelab</a></li>
-      <li><a href="#outros">Outros</a></li>
+      <li><a href="#laboratorio">Laboratório</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
+    <button class="tema terminal-botao" id="abrir-terminal" type="button" aria-label="Abrir o terminal do currículo" title="Terminal">&gt;_</button>
     <button class="tema" id="tema" type="button" aria-label="Alternar tema claro e escuro">
       <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
       <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
@@ -76,9 +77,9 @@
           Resolvo problemas de operação com <em>automação</em> e software.
         </h1>
         <p class="hero-texto">
-          Sou <strong>Vinicius Gabriel Prates Vaz</strong>. Encontro o que trava o trabalho,
-          automatizo o que é repetitivo para a equipe render mais e trago tecnologia nova quando
-          ela facilita o dia a dia. Fiz isso por cinco anos em operações de logística e produção.
+          Sou <strong>Vinicius Gabriel Prates Vaz</strong>. Identifico gargalos e automatizo tarefas
+          repetitivas para a equipe produzir mais. Quando uma tecnologia nova facilita o trabalho,
+          eu levo para o dia a dia. Fiz isso por cinco anos em operações de logística e produção.
           Nos últimos dois anos e sete meses, liderei uma equipe de seis pessoas na logística de
           venda direta do Grupo Boticário. Hoje curso Análise e Desenvolvimento de Sistemas e
           desenvolvo aplicações completas, do banco de dados ao deploy.
@@ -87,6 +88,11 @@
           <a class="botao botao-forte" href="#escola-vlz">Ver os projetos funcionando</a>
           <a class="botao" href="#contato">Falar comigo</a>
         </div>
+        <p class="hero-dica">
+          Cada projeto aqui tem uma demonstração que funciona na própria página. Explorando, você
+          desbloqueia conquistas <span aria-hidden="true">🏆</span>. E, se preferir o teclado, o botão
+          <kbd>&gt;_</kbd> lá em cima abre um terminal.
+        </p>
         <ul class="hero-marcas" role="list">
           <li><a href="https://github.com/Vine14181" target="_blank" rel="noopener">github.com/Vine14181</a></li>
           <li><a href="https://www.linkedin.com/in/vinicius-gpv" target="_blank" rel="noopener">linkedin.com/in/vinicius-gpv</a></li>
@@ -200,7 +206,7 @@
   </section>
 
   <!-- ══════════════════════ PROJETO 1 · ESCOLA VLZ ══════════════════════ -->
-  <section class="secao projeto" id="escola-vlz" aria-labelledby="t-vlz">
+  <section class="secao projeto" id="escola-vlz" aria-labelledby="t-vlz" data-projeto="Escola VLZ" data-resumo="plataforma de ensino em Next.js (demo)">
     <div class="env">
       <p class="secao-eyebrow">03 · Projeto principal</p>
       <div class="projeto-cabeca">
@@ -312,7 +318,7 @@
   </section>
 
   <!-- ══════════════════════ PROJETO 2 · ATENTO ══════════════════════ -->
-  <section class="secao secao-alt projeto" id="atento" aria-labelledby="t-atento">
+  <section class="secao secao-alt projeto" id="atento" aria-labelledby="t-atento" data-projeto="Atento" data-resumo="copiloto de IA para TDAH (demo)">
     <div class="env">
       <p class="secao-eyebrow">04 · Segundo destaque</p>
       <div class="projeto-cabeca">
@@ -367,13 +373,13 @@
   </section>
 
   <!-- ══════════════════════ PROJETO 3 · HOMELAB ══════════════════════ -->
-  <section class="secao projeto" id="homelab" aria-labelledby="t-homelab">
+  <section class="secao projeto" id="homelab" aria-labelledby="t-homelab" data-projeto="Homelab" data-resumo="servidores domésticos (simulador)">
     <div class="env">
       <p class="secao-eyebrow">05 · Infraestrutura</p>
       <div class="projeto-cabeca">
         <div>
           <h2 class="secao-titulo" id="t-homelab">Servidores domésticos</h2>
-          <p class="projeto-linha">Um notebook sem tela e um celular antigo viraram o servidor de arquivos, a VPN e a IA local da casa</p>
+          <p class="projeto-linha">Um notebook sem tela e um celular antigo rodam o servidor de arquivos, o acesso por VPN e a IA local da casa</p>
         </div>
         <div class="projeto-acoes">
           <span class="selo selo-privado" title="O código e a documentação ficam em repositório privado">Repositório privado</span>
@@ -382,16 +388,16 @@
 
       <div class="projeto-resumo">
         <p>
-          Eu tinha um notebook sem tela, sem teclado e sem disco interno, e um Redmi Note 13 parado
-          na gaveta. Sem disco, o servidor roda o Puppy Linux inteiro na memória RAM a partir de um
+          Eu tinha um notebook sem tela, teclado ou disco interno e um Redmi Note 13 parado na
+          gaveta. Sem disco, o servidor roda o Puppy Linux inteiro na memória RAM a partir de um
           pendrive e guarda os dados num HD externo. O celular virou o segundo nó da rede, com um
           modelo de IA rodando localmente, sem depender de internet.
         </p>
         <p>
-          Cada pessoa da casa tem conta e pasta própria no servidor e acessa pelo computador ou
-          pelo celular, com um app Android em Kotlin que acha o servidor sozinho, em casa ou pela
-          VPN. A administração fica só atrás da VPN, e eu acompanho os dois aparelhos por um painel
-          que roda no meu notebook.
+          Cada pessoa da casa tem conta e pasta próprias no servidor. Do computador ou do celular,
+          acessa os arquivos por um app Android em Kotlin que localiza o servidor sozinho, em casa
+          ou pela VPN. A administração fica restrita à VPN. Acompanho os dois aparelhos por um
+          painel que roda no meu notebook.
         </p>
       </div>
 
@@ -402,6 +408,22 @@
         <div class="fato"><dt>Pessoas com conta própria</dt><dd>3</dd></div>
       </dl>
 
+      <!-- ── DEMO ── -->
+      <figure class="demo" id="demo-homelab">
+        <figcaption class="demo-aviso">
+          <strong>Simulação interativa.</strong> Os aparelhos, os tempos e as respostas seguem o
+          comportamento real da rede de casa, sem nenhum endereço de verdade. Escolha uma situação e
+          acompanhe o que acontece. Nada sai do seu navegador.
+        </figcaption>
+        <div class="janela">
+          <div class="janela-barra">
+            <span class="janela-bolas" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="janela-url">Cockpit da rede de casa</span>
+          </div>
+          <div class="hl" id="hl-raiz"></div>
+        </div>
+      </figure>
+
       <h3 class="sub">Como está montado</h3>
       <div class="cartoes">
         <article class="cartao">
@@ -409,8 +431,8 @@
           <p>
             Samba e FileBrowser com conta e pasta por pessoa, e o servidor aparece sozinho na aba
             "Rede" do computador (Avahi e WSDD). O app Android tenta primeiro o Wi-Fi de casa e, se
-            não encontrar o servidor, entra pela VPN. A WebView do app só abre o servidor, e o
-            app é assinado com chave própria.
+            não encontrar o servidor, entra pela VPN. A WebView do app abre apenas o servidor.
+            O app é assinado com uma chave própria.
           </p>
         </article>
         <article class="cartao">
@@ -437,7 +459,7 @@
       <ul class="lista-check" role="list">
         <li><strong>Sistema na RAM tem um custo.</strong> Cada queda de energia reinicia o servidor do zero, então tudo que importa fica no disco externo e um script reconstrói os serviços no boot.</li>
         <li><strong>Segurança precisa ser conferida.</strong> O servidor funcionava e tinha um terminal root aberto sem senha na rede de casa. Hoje toda mudança passa por teste de fora.</li>
-        <li><strong>Pacote só com assinatura conferida.</strong> Depois de um apagão, reinstalei o que faltava com pacotes oficiais do Ubuntu, conferidos por GPG e SHA-256.</li>
+        <li><strong>Pacote só com assinatura conferida.</strong> Depois de um apagão, reinstalei o que faltava com pacotes oficiais do Ubuntu e conferi a assinatura GPG e o SHA-256 de cada um antes de instalar.</li>
         <li><strong>Modelo pequeno precisa de limites.</strong> Um modelo de 3B copiava o contexto para a resposta. Regra determinística passou para o código.</li>
       </ul>
 
@@ -449,44 +471,157 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════ OUTROS PROJETOS ══════════════════════════ -->
-  <section class="secao secao-alt" id="outros" aria-labelledby="t-outros">
+  <!-- ══════════════════════════ LABORATÓRIO ══════════════════════════ -->
+  <section class="secao secao-alt" id="laboratorio" aria-labelledby="t-lab">
     <div class="env">
-      <p class="secao-eyebrow">06 · Também construí</p>
-      <h2 class="secao-titulo" id="t-outros">Outros projetos</h2>
+      <p class="secao-eyebrow">06 · Laboratório</p>
+      <h2 class="secao-titulo" id="t-lab">Outros projetos, para experimentar</h2>
+      <p class="lab-intro">
+        Web, celular, IA, automação e até um jogo. Cada cartão abre uma versão de bolso do projeto,
+        que roda aqui mesmo com dados de exemplo. Filtre pelo assunto que te interessa.
+      </p>
 
-      <div class="cartoes cartoes-3">
-        <article class="cartao cartao-proj">
+      <div class="lab-filtros" role="group" aria-label="Filtrar projetos por assunto">
+        <button type="button" class="lab-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="lab-filtro" data-filtro="ia" aria-pressed="false">IA</button>
+        <button type="button" class="lab-filtro" data-filtro="web" aria-pressed="false">Web</button>
+        <button type="button" class="lab-filtro" data-filtro="mobile" aria-pressed="false">Celular</button>
+        <button type="button" class="lab-filtro" data-filtro="automacao" aria-pressed="false">Automação</button>
+        <button type="button" class="lab-filtro" data-filtro="jogos" aria-pressed="false">Jogos</button>
+        <span class="lab-contagem" id="lab-contagem" aria-live="polite"></span>
+      </div>
+
+      <div class="lab-grade" id="lab-grade">
+        <article class="cartao lab-cartao" data-projeto="iRun" data-resumo="ganhos de motorista de aplicativo" data-tags="web">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🚗</span><span class="lab-estado lab-no-ar">no ar</span></div>
           <h3>iRun</h3>
           <p class="cartao-sub">Comparador de ganhos para motorista de aplicativo</p>
-          <p>Compara Uber, 99 e InDriver por R$/km e R$/h, com leitura de recibo colado e cálculo de
-             lucro líquido. Uma função agendada agrega estatísticas anônimas por cidade, para o motorista
-             comparar o próprio desempenho com a média local.</p>
+          <p>Compara Uber, 99 e InDriver por R$/km e R$/h, lê o recibo colado e calcula o lucro depois
+             do combustível. Uma função agendada junta estatísticas anônimas por cidade, para o motorista
+             se comparar com a média local.</p>
           <ul class="tags tags-mini" role="list"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Recharts</li></ul>
-          <p class="cartao-links"><a href="https://irun-718c7.web.app" target="_blank" rel="noopener">irun-718c7.web.app</a></p>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="irun" hidden>Experimentar</button>
+            <a class="botao" href="https://irun-718c7.web.app" target="_blank" rel="noopener">Abrir o site</a>
+          </div>
         </article>
 
-        <article class="cartao cartao-proj">
+        <article class="cartao lab-cartao" data-projeto="Na Ponta" data-resumo="finanças pessoais, desktop e Android" data-tags="mobile ia">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">💰</span><span class="lab-estado">código aberto</span></div>
           <h3>Na Ponta</h3>
           <p class="cartao-sub">Controle financeiro pessoal no computador e no celular</p>
-          <p>Aplicação desktop em Python com sincronização em Google Sheets via Apps Script e importação
-             por Open Finance. O cofre local é criptografado com Fernet e DPAPI, fica fora de pastas
-             sincronizadas e os segredos aparecem mascarados no log. A versão Android, em teste interno
-             na Play Store, funciona sem planilha e guarda as chaves de API cifradas no Android Keystore.</p>
-          <ul class="tags tags-mini" role="list"><li>Python 3.11</li><li>Apps Script</li><li>Open Finance</li><li>Fernet + DPAPI</li><li>Android (Java)</li></ul>
-          <p class="cartao-links"><a href="https://github.com/Vine14181/na-ponta-financeiro" target="_blank" rel="noopener">Ver o código</a></p>
+          <p>Aplicação desktop em Python com sincronização no Google Sheets e importação por Open Finance.
+             O cofre local é criptografado e os segredos aparecem mascarados no log. A versão Android, em
+             teste interno na Play Store, funciona sem planilha e guarda as chaves no Android Keystore.</p>
+          <ul class="tags tags-mini" role="list"><li>Python 3.11</li><li>Open Finance</li><li>Fernet + DPAPI</li><li>Android (Java)</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="naponta" hidden>Experimentar</button>
+            <a class="botao" href="https://github.com/Vine14181/na-ponta-financeiro" target="_blank" rel="noopener">Ver o código</a>
+          </div>
         </article>
 
-        <article class="cartao cartao-proj">
+        <article class="cartao lab-cartao" data-projeto="Treino" data-resumo="progressão de carga na academia" data-tags="mobile">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🏋️</span><span class="lab-estado">app Android</span></div>
+          <h3>Treino</h3>
+          <p class="cartao-sub">Acompanhamento de treino com progressão de carga</p>
+          <p>Registra a carga de cada série, compara com a última execução, avisa quando um exercício
+             estagna e mede a consistência da semana. Sincroniza com o Google Sheets.</p>
+          <ul class="tags tags-mini" role="list"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Google Sheets</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="treino" hidden>Experimentar</button>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="Cont" data-resumo="desafio de saúde entre amigos" data-tags="mobile ia">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🥗</span><span class="lab-estado">app Android</span></div>
+          <h3>Cont</h3>
+          <p class="cartao-sub">Desafio de saúde entre quatro amigos</p>
+          <p>Dieta por foto (a IA estima calorias e macros), treino de pelo menos 40 minutos com
+             cronômetro que liga sozinho pelo GPS da academia, e meta de água. Tudo fica registrado com
+             dia, hora e foto, para ninguém trapacear no desafio.</p>
+          <ul class="tags tags-mini" role="list"><li>React Native</li><li>Expo</li><li>Gemini</li><li>GPS</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="cont" hidden>Experimentar</button>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="Claude OR1" data-resumo="Claude Code pelo WhatsApp" data-tags="ia automacao">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📲</span><span class="lab-estado">uso pessoal</span></div>
+          <h3>Claude OR1</h3>
+          <p class="cartao-sub">O Claude Code comandado por um grupo de WhatsApp</p>
+          <p>Um vigia sem IA lê só um grupo e chama o Claude quando chega uma mensagem que começa com
+             "Claude:". A política de segurança fica no código: rotina roda num sandbox, ação arriscada
+             pede autorização e segredo é negado. Tem 346 testes automatizados.</p>
+          <ul class="tags tags-mini" role="list"><li>Node.js</li><li>Claude Agent SDK</li><li>Playwright</li><li>Sandbox</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="or1" hidden>Experimentar</button>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="A Luz de Gatolândia" data-resumo="jogo 2D com IA local" data-tags="jogos ia"
+                 data-aviso="Minijogo de bolso inspirado na mecânica principal. O jogo de verdade tem 5 capítulos.">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🐈‍⬛</span><span class="lab-estado">versão 1.0</span></div>
+          <h3>A Luz de Gatolândia</h3>
+          <p class="cartao-sub">Jogo 2D em pixel art com IA local</p>
+          <p>Aventura em Godot 4 em que a luz e a cor voltam ao mundo conforme o jogador avança. Um gato
+             companheiro conversa por uma IA local, com um filtro que corta frases de robô e uma trava no
+             código que impede a IA de apagar pistas obrigatórias. Cinco capítulos e 123 verificações
+             automáticas passando.</p>
+          <ul class="tags tags-mini" role="list"><li>Godot 4</li><li>GDScript</li><li>Python</li><li>Ollama</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="gato" hidden>Jogar a versão de bolso</button>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="Estudo das Escrituras" data-resumo="quiz com IA para estudo em grupo" data-tags="web ia">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📖</span><span class="lab-estado">código aberto</span></div>
+          <h3>Estudo das Escrituras</h3>
+          <p class="cartao-sub">Quiz com IA para estudar em grupo</p>
+          <p>A IA cria perguntas simples sem repetir as últimas e corrige a resposta, digitada ou falada,
+             como certa, parcial ou incorreta. Se o Gemini falhar, a Groq assume automaticamente.
+             HTML, CSS e JavaScript puro.</p>
+          <ul class="tags tags-mini" role="list"><li>JavaScript</li><li>Gemini</li><li>Groq</li><li>Web Speech API</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="escrituras" hidden>Experimentar</button>
+            <a class="botao" href="https://github.com/Vine14181/estudo-escrituras-sud" target="_blank" rel="noopener">Ver o código</a>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="88 Iguatu" data-resumo="app cívico municipal" data-tags="mobile"
+                 data-aviso="Simulação do fluxo do protótipo, com um mapa ilustrativo. Nada é enviado.">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">📍</span><span class="lab-estado">protótipo</span></div>
           <h3>88 Iguatu</h3>
           <p class="cartao-sub">Protótipo de aplicativo cívico municipal</p>
           <p>Abertura de chamado pelo cidadão (buraco na via, coleta de lixo) com mapa, geolocalização
-             e confirmação de protocolo. Exercício pessoal de produto para entender o fluxo ponta a ponta
-             de um serviço público.</p>
+             e confirmação de protocolo. Protótipo pessoal, sem vínculo com a prefeitura de Iguatu.</p>
           <ul class="tags tags-mini" role="list"><li>Capacitor</li><li>Android</li><li>Leaflet</li></ul>
-          <p class="cartao-links"><em>Protótipo pessoal, sem vínculo com a prefeitura de Iguatu.</em></p>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="iguatu" hidden>Experimentar</button>
+          </div>
+        </article>
+
+        <article class="cartao lab-cartao" data-projeto="Triagem de vagas" data-resumo="n8n com IA local de 3B" data-tags="automacao ia">
+          <div class="lab-topo"><span class="lab-emoji" aria-hidden="true">🔎</span><span class="lab-estado">protótipo</span></div>
+          <h3>Triagem de vagas</h3>
+          <p class="cartao-sub">Fluxo no n8n com um modelo local de 3B</p>
+          <p>Lê uma lista de vagas, aplica regras fixas escritas no código, pede a um modelo local uma
+             nota de 0 a 10 e gera um relatório. A lição mais útil: regra determinística fica no código,
+             fora do prompt. Nenhuma candidatura é enviada sozinha.</p>
+          <ul class="tags tags-mini" role="list"><li>n8n</li><li>Ollama</li><li>Qwen 2.5</li><li>Node.js</li></ul>
+          <div class="lab-acoes">
+            <button type="button" class="botao botao-forte" data-demo="n8n" hidden>Experimentar</button>
+          </div>
         </article>
       </div>
+
+      <dialog class="caixa lab-caixa" id="lab-caixa" aria-labelledby="lab-caixa-titulo">
+        <div class="caixa-topo">
+          <h2 id="lab-caixa-titulo">Projeto</h2>
+          <button type="button" class="caixa-fechar" aria-label="Fechar">✕</button>
+        </div>
+        <p class="lab-caixa-aviso"></p>
+        <div class="lab-caixa-corpo"></div>
+      </dialog>
 
       <h3 class="sub">Ferramentas e prática</h3>
       <div class="stack-grade">
@@ -544,8 +679,13 @@
   </div>
 </footer>
 
+<script src="js/conquistas.js" defer></script>
+<script src="js/terminal.js" defer></script>
 <script src="js/demo-escola.js" defer></script>
 <script src="js/demo-atento.js" defer></script>
+<script src="js/demo-homelab.js" defer></script>
+<script src="js/demos-lab.js" defer></script>
+<script src="js/laboratorio.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

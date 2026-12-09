@@ -30,6 +30,7 @@
     const novo = escuro ? "claro" : "escuro";
     aplica(novo);
     try { localStorage.setItem(CHAVE, novo); } catch { /* ignora */ }
+    if (window.Conquistas) window.Conquistas.ganhar("tema");
   });
 
   /* ── cabeçalho grudento ───────────────────────────────────────────── */
@@ -123,6 +124,7 @@
   // montar para quem parava de rolar no comeco da secao.
   aoAparecer("escola-vlz", window.DemoEscola);
   aoAparecer("atento", window.DemoAtento);
+  aoAparecer("homelab", window.DemoHomelab);
 
   /* ── ano do rodapé ────────────────────────────────────────────────── */
   const ano = document.getElementById("ano");

@@ -314,6 +314,7 @@
       if (!txt) return;
       campo.value = "";
       pinta({ eu: true, texto: txt, hora: HORA(0) });
+      if (window.Conquistas) window.Conquistas.ganhar("escola-chat");
 
       const dig = document.createElement("div");
       dig.className = "vlz-digitando";
@@ -445,6 +446,7 @@
       if (enviada) return;
       enviada = true;
       clearInterval(timer);
+      if (window.Conquistas) window.Conquistas.ganhar("escola-prova");
 
       const finais = expirou ? {} : respostas;
       let acertos = 0;

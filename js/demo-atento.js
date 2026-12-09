@@ -330,6 +330,7 @@
           setTimeout(() => {
             passos = receita(alvo.txt).map((txt) => ({ txt, ok: false }));
             carregando = false; pinta();
+            if (window.Conquistas) window.Conquistas.ganhar("atento-micropassos");
           }, 1100);
         }
       }));
@@ -372,6 +373,7 @@
         setTimeout(() => {
           passos = receita(t.txt).map((txt) => ({ txt, ok: false }));
           carregando = false; pinta();
+            if (window.Conquistas) window.Conquistas.ganhar("atento-micropassos");
         }, 1100);
       }));
 
@@ -400,7 +402,10 @@
       }));
 
     const dj = raiz.querySelector("[data-dj]");
-    if (dj) dj.addEventListener("click", () => { disjuntor = true; pinta(); });
+    if (dj) dj.addEventListener("click", () => {
+      disjuntor = true; pinta();
+      if (window.Conquistas) window.Conquistas.ganhar("atento-disjuntor");
+    });
     const djSair = raiz.querySelector("[data-dj-sair]");
     if (djSair) djSair.addEventListener("click", () => { disjuntor = false; pinta(); });
 
